@@ -1,0 +1,51 @@
+E:\DotNet2010\Selvakumar_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\Interop.zkemkeeper.dll
+E:\DotNet2010\Selvakumar_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\AxInterop.zkemkeeper.dll
+E:\DotNet2010\Selvakumar_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.vbproj.ResolveComReference.cache
+E:\DotNet2010\Selvakumar_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.exe
+E:\DotNet2010\Selvakumar_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.xml
+E:\DotNet2010\Selvakumar_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.pdb
+E:\DotNet2010\Selvakumar_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\BbAutoDownload.exe
+E:\DotNet2010\Selvakumar_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\BbAutoDownload.pdb
+E:\DotNet2010\Selvakumar_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\BbAutoDownload.xml
+E:\DotNet2010\Selvakumar_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\Interop.zkemkeeper.dll
+E:\DotNet2010\Selvakumar_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\AxInterop.zkemkeeper.dll
+E:\DotNet2010\Selvakumar_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.frmView.resources
+E:\DotNet2010\Selvakumar_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.Resources.resources
+E:\DotNet2010\Selvakumar_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.vbproj.GenerateResource.Cache
+G:\RAFI\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\BbAutoDownload.exe.config
+G:\RAFI\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\BbAutoDownload.exe
+G:\RAFI\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\BbAutoDownload.pdb
+G:\RAFI\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\BbAutoDownload.xml
+G:\RAFI\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\Interop.zkemkeeper.dll
+G:\RAFI\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.vbproj.ResolveComReference.cache
+G:\RAFI\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.frmView.resources
+G:\RAFI\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.Resources.resources
+G:\RAFI\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.vbproj.GenerateResource.Cache
+G:\RAFI\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.exe
+G:\RAFI\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.xml
+G:\RAFI\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.pdb
+G:\RAFI\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.vbprojAssemblyReference.cache
+G:\RAFI\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.vbproj.CoreCompileInputs.cache
+G:\RAFI\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\BbAutoDownload.exe.config
+G:\RAFI\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.vbproj.ResolveComReference.cache
+G:\RAFI\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.exe
+G:\RAFI\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.xml
+G:\RAFI\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.pdb
+C:\Users\ADMIN\Desktop\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\BbAutoDownload.exe.config
+C:\Users\ADMIN\Desktop\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.vbproj.ResolveComReference.cache
+C:\Users\ADMIN\Desktop\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.exe
+C:\Users\ADMIN\Desktop\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.xml
+C:\Users\ADMIN\Desktop\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.pdb
+C:\Users\ADMIN\Desktop\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\BbAutoDownload.exe
+C:\Users\ADMIN\Desktop\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\BbAutoDownload.pdb
+C:\Users\ADMIN\Desktop\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\BbAutoDownload.xml
+C:\Users\ADMIN\Desktop\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.frmView.resources
+C:\Users\ADMIN\Desktop\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.Resources.resources
+C:\Users\ADMIN\Desktop\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.vbproj.GenerateResource.Cache
+C:\Users\ADMIN\Desktop\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\Interop.zkemkeeper.dll
+C:\Users\ADMIN\Desktop\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.vbprojResolveAssemblyReference.cache
+E:\att_software\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\bin\Debug\BbAutoDownload.exe.config
+E:\att_software\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.vbproj.ResolveComReference.cache
+E:\att_software\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.exe
+E:\att_software\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.xml
+E:\att_software\working -att\Jaysan_BbPayroll\BbAutoDownload\BbAutoDownload\obj\Debug\BbAutoDownload.pdb

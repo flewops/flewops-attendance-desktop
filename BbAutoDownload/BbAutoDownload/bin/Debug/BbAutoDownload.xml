@@ -1,0 +1,668 @@
+﻿<?xml version="1.0"?>
+<doc>
+<assembly>
+<name>
+BbAutoDownload
+</name>
+</assembly>
+<members>
+<member name="T:BbAutoDownload.BbAttenDataSet.PrAttAbbrDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrAttParamDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCardBakupDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCardBakupIODataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCardInOutDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCardReadDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCmpnWrkDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCompWorkDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrDlyAttnDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrGenInOutDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrGenPunchDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrInOutPunDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrLeavTrnHdDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrLeavTrnLnDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrMacIpAddDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrManPunchDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrManualAttnDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrManualDetlDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrManWeekOffDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrMonAttnDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrODHeadDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrODLineDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrOnDutyDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrOtMasDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrPermODDetlDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRealDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoBranDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoCadreDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoCatgDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoDateDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoDeptDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoDesgDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoEmpDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoNatWrkDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoShiftDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRotShiftDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrShiftMasDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrWishesDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrAttAbbrRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrAttParamRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCardBakupRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCardBakupIORow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCardInOutRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCardReadRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCmpnWrkRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCompWorkRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrDlyAttnRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrGenInOutRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrGenPunchRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrInOutPunRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrLeavTrnHdRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrLeavTrnLnRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrMacIpAddRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrManPunchRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrManualAttnRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrManualDetlRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrManWeekOffRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrMonAttnRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrODHeadRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrODLineRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrOnDutyRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrOtMasRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrPermODDetlRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRealRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoBranRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoCadreRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoCatgRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoDateRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoDeptRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoDesgRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoEmpRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoNatWrkRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoShiftRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRotShiftRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrShiftMasRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrWishesRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrAttAbbrRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrAttParamRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCardBakupRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCardBakupIORowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCardInOutRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCardReadRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCmpnWrkRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrCompWorkRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrDlyAttnRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrGenInOutRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrGenPunchRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrInOutPunRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrLeavTrnHdRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrLeavTrnLnRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrMacIpAddRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrManPunchRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrManualAttnRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrManualDetlRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrManWeekOffRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrMonAttnRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrODHeadRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrODLineRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrOnDutyRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrOtMasRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrPermODDetlRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRealRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoBranRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoCadreRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoCatgRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoDateRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoDeptRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoDesgRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoEmpRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoNatWrkRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRepoShiftRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrRotShiftRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrShiftMasRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet.PrWishesRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSet">
+	<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrAttAbbrTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrAttParamTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrCardBakupTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrCardBakupIOTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrCardInOutTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrCardReadTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrCmpnWrkTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrCompWorkTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrDlyAttnTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrGenInOutTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrGenPunchTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrInOutPunTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrLeavTrnHdTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrLeavTrnLnTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrMacIpAddTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrManPunchTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrManualAttnTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrManualDetlTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrManWeekOffTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrMonAttnTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrODHeadTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrODLineTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrOnDutyTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrOtMasTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrPermODDetlTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrRealTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrRepoBranTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrRepoCadreTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrRepoCatgTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrRepoDateTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrRepoDeptTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrRepoDesgTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrRepoEmpTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrRepoNatWrkTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrRepoShiftTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrRotShiftTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrShiftMasTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.PrWishesTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="M:BbAutoDownload.BbAttenDataSetTableAdapters.TableAdapterManager.UpdateUpdatedRows(BbAutoDownload.BbAttenDataSet,System.Collections.Generic.List{System.Data.DataRow},System.Collections.Generic.List{System.Data.DataRow})">
+	<summary>
+Update rows in top-down order.
+</summary>
+</member><member name="M:BbAutoDownload.BbAttenDataSetTableAdapters.TableAdapterManager.UpdateInsertedRows(BbAutoDownload.BbAttenDataSet,System.Collections.Generic.List{System.Data.DataRow})">
+	<summary>
+Insert rows in top-down order.
+</summary>
+</member><member name="M:BbAutoDownload.BbAttenDataSetTableAdapters.TableAdapterManager.UpdateDeletedRows(BbAutoDownload.BbAttenDataSet,System.Collections.Generic.List{System.Data.DataRow})">
+	<summary>
+Delete rows in bottom-up order.
+</summary>
+</member><member name="M:BbAutoDownload.BbAttenDataSetTableAdapters.TableAdapterManager.GetRealUpdatedRows(System.Data.DataRow[],System.Collections.Generic.List{System.Data.DataRow})">
+	<summary>
+Remove inserted rows that become updated rows after calling TableAdapter.Update(inserted rows) first
+</summary>
+</member><member name="M:BbAutoDownload.BbAttenDataSetTableAdapters.TableAdapterManager.UpdateAll(BbAutoDownload.BbAttenDataSet)">
+	<summary>
+Update all changes to the dataset.
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.TableAdapterManager.UpdateOrderOption">
+	<summary>
+Update Order Option
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.TableAdapterManager.SelfReferenceComparer">
+	<summary>
+Used to sort self-referenced table's rows
+</summary>
+</member><member name="T:BbAutoDownload.BbAttenDataSetTableAdapters.TableAdapterManager">
+	<summary>
+TableAdapterManager is used to coordinate TableAdapters in the dataset to enable Hierarchical Update scenarios
+</summary>
+</member><member name="P:BbAutoDownload.My.Resources.Resources.ResourceManager">
+	<summary>
+  Returns the cached ResourceManager instance used by this class.
+</summary>
+</member><member name="P:BbAutoDownload.My.Resources.Resources.Culture">
+	<summary>
+  Overrides the current thread's CurrentUICulture property for all
+  resource lookups using this strongly typed resource class.
+</summary>
+</member><member name="T:BbAutoDownload.My.Resources.Resources">
+	<summary>
+  A strongly-typed resource class, for looking up localized strings, etc.
+</summary>
+</member>
+</members>
+</doc>

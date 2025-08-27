@@ -1,0 +1,60 @@
+code	emp id	emp name	department	designation	cDeptCode
+AAAAS	10035	Paramashivam	Accounts	Accountant	AA
+AAAAG	10010	Venkatesh	Assembly	Senior Technician	AB
+AAAAH	10011	saravanakumar.R	Assembly	Senior Technician	AB
+AAAAI	10014	karthikeyan	Assembly	Senior Technician	AB
+	10015	Devendiran	Assembly	Senior Technician	AB
+AAAAJ	10016	saravanan.k	Assembly	Senior Technician	AB
+	10018	mohanraj	Assembly	Senior Technician	AB
+AAAAK	10019	Prabhakaran	Assembly	Senior Technician	AB
+AAAAM	10023	Srivishnu.R	Assembly	Senior Technician	AB
+	10024	mouli	Assembly	technician	AB
+	10025	dhanush	Assembly	technician	AB
+	10032	Sakthivel.k	Assembly	Technician	AB
+	10033	Prince.P	Assembly	Technician	AB
+AAAAR	10034	Gokulraj.M	Assembly	Technician	AB
+	10036	Manikandan.M	Assembly	Senior Technician	AB
+	10052	Smathi	Assembly	Helper	AB
+AAAAW	10053	Vasanthi	Assembly	Helper	AB
+AAAAX	10054	Ajith	Assembly	Helper	AB
+AAAAY	10055	Leosuriya	Assembly	Helper	AB
+AAAAZ	10056	Alaguraja	Assembly	Technician	AB
+AAABA	10057	Dhanraj	Assembly	Technician	AB
+AAABB	10058	Chellaiya	Assembly	Technician	AB
+	10031	Uma.s	canteen	cook	AC
+	10028	Gowtham.k	Drawing	designer	AD
+	10029	Kavinkumar	Drawing	designer	AD
+AAAAA	10001	Puvesh kumar	Management	Managing partner	AE
+AAAAB	10002	Ramya	Management		AE
+AAAAC	10003	Ramesh.P	Management	Managing partner	AE
+AAAAD	10004	Poornima	Marketing	Telecaller/	AF
+	10005	Gowrishankar	Marketing	Senior Marketing	AF
+AAAAE	10006	jerald	Marketing	marketing/	AF
+	10007	Jayaveeran	purchase	QC/Purchase	AG
+AAAAL	10021	Alaguvel Pandian	Purchase	Driver	AG
+AAAAF	10008	Manikand .p	Store	store keeper	AH
+	10037	Alokkumar	welding	welder	AI
+	10038	Nrayanajena	welding	welder	AI
+AAAAT	10039	Krushanchandra	welding	welder	AI
+	10040	Susantajena	welding	welder	AI
+	10041	shibaram Badhel	welding	welder	AI
+	10043	mangalu	welding	welder	AI
+	10044	Balram Pradhan	welding	welder	AI
+	10045	Lingarajnayak	welding	welder	AI
+	10046	Asif	welding	welder	AI
+	10047	Bholoshankar	welding	welder	AI
+	10048	Bibhuprasad pradhan	welding	welder	AI
+	10049	Kannah	welding	welder	AI
+	10050	Raja	welding	welder	AI
+	10051	Sowmyarajanpolei	welding	welder	AI
+	10009				
+	10012				
+	10013				
+	10017				
+	10020				
+	10022				
+	10026				
+	10027				
+	10030				
+	10042				
+AAABN	17771	Rafi.k			

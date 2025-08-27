@@ -1,0 +1,1315 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5B60155A-2672-4256-9E7E-9E4FAACCF114}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>BbAttnPay.My.MyApplication</StartupObject>
+    <RootNamespace>BbAttnPay</RootNamespace>
+    <AssemblyName>BbAttnPay</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsForms</MyType>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>BbAttnPay.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>BbAttnPay.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>bb_sw.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Windows.Forms, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=14.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Data.Sql" />
+    <Import Include="System.Data.SqlClient" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Management" />
+    <Import Include="System.Threading" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AttUpdate.bas" />
+    <Compile Include="BbAttenDataSet.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BbAttenDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="ExcelDataExtractor.Designer.vb">
+      <DependentUpon>ExcelDataExtractor.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ExcelDataExtractor.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMasBank.designer.vb">
+      <DependentUpon>frmMasBank.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMasBank.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMasBranch.Designer.vb">
+      <DependentUpon>frmMasBranch.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMasBranch.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMasCategory.Designer.vb">
+      <DependentUpon>frmMasCategory.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMasCategory.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMasDedu.designer.vb">
+      <DependentUpon>frmMasDedu.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMasDedu.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMasDepartment.Designer.vb">
+      <DependentUpon>frmMasDepartment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMasDepartment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMasEarn.designer.vb">
+      <DependentUpon>frmMasEarn.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMasEarn.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMasEmp.designer.vb">
+      <DependentUpon>frmMasEmp.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMasEmp.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMasLeaveAlowed.Designer.vb">
+      <DependentUpon>frmMasLeaveAlowed.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMasLeaveAlowed.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMasLeaveHead.Designer.vb">
+      <DependentUpon>frmMasLeaveHead.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMasLeaveHead.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMasNFH.Designer.vb">
+      <DependentUpon>frmMasNFH.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMasNFH.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMasParam.designer.vb">
+      <DependentUpon>frmMasParam.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMasParam.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMasSalary.designer.vb">
+      <DependentUpon>frmMasSalary.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMasSalary.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMasShift.Designer.vb">
+      <DependentUpon>frmMasShift.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMasShift.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSplashScreen.designer.vb">
+      <DependentUpon>frmSplashScreen.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSplashScreen.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTrnAdvHandLoan.Designer.vb">
+      <DependentUpon>frmTrnAdvHandLoan.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTrnAdvHandLoan.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTrnAdvPreClose.Designer.vb">
+      <DependentUpon>frmTrnAdvPreClose.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTrnAdvPreClose.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTrnAdvReq.Designer.vb">
+      <DependentUpon>frmTrnAdvReq.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTrnAdvReq.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTrnAdvReqCancel.Designer.vb">
+      <DependentUpon>frmTrnAdvReqCancel.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTrnAdvReqCancel.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmtrnAdvSanc.Designer.vb">
+      <DependentUpon>frmtrnAdvSanc.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmtrnAdvSanc.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTrnBonus.designer.vb">
+      <DependentUpon>frmTrnBonus.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTrnBonus.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTrnLeaveApp.Designer.vb">
+      <DependentUpon>frmTrnLeaveApp.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTrnLeaveApp.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTrnManAttnManual.designer.vb">
+      <DependentUpon>frmTrnManAttnManual.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTrnManAttnManual.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTrnManAttnRegular.designer.vb">
+      <DependentUpon>frmTrnManAttnRegular.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTrnManAttnRegular.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTrnOnDuty.Designer.vb">
+      <DependentUpon>frmTrnOnDuty.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTrnOnDuty.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTrnPayCalcFortnight.designer.vb">
+      <DependentUpon>frmTrnPayCalcFortnight.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTrnPayCalcFortnight.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTrnPayCalcMon.designer.vb">
+      <DependentUpon>frmTrnPayCalcMon.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTrnPayCalcMon.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTrnPayCalcWeek.designer.vb">
+      <DependentUpon>frmTrnPayCalcWeek.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTrnPayCalcWeek.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTrnShiftPlanning.designer.vb">
+      <DependentUpon>frmTrnShiftPlanning.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTrnShiftPlanning.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUtlDataFileUpload.Designer.vb">
+      <DependentUpon>frmUtlDataFileUpload.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmUtlDataFileUpload.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUtlDevice.Designer.vb">
+      <DependentUpon>frmUtlDevice.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmUtlDevice.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GenDotNet.vb" />
+    <Compile Include="Login.designer.vb">
+      <DependentUpon>Login.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Login.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MDI.designer.vb">
+      <DependentUpon>MDI.vb</DependentUpon>
+    </Compile>
+    <Compile Include="MDI.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="ReportRange.Designer.vb">
+      <DependentUpon>ReportRange.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportRange.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="zAdvanceReq.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAdvanceReq.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TAtLateComers.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TAtLateComers.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TAtMuster.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TAtMuster.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TAtOverAll.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TAtOverAll.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TAtPres.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TAtPres.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TAtPresCatg.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TAtPresCatg.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TAtPres_Sub.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TAtPres_Sub.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TAtPres_SubCatg.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TAtPres_SubCatg.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TDtAbsent.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TDtAbsent.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TDtBrkMin.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TDtBrkMin.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TDtDlyReg.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TDtDlyReg.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TDtErIn.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TDtErIn.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TDtErOut.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TDtErOut.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TDtLeave.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TDtLeave.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TDtLessHr.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TDtLessHr.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TDtManPunch.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TDtManPunch.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TDtOnDuty.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TDtOnDuty.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TDtOtHr.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TDtOtHr.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TDtPerm.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TDtPerm.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TDtTotHr.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TDtTotHr.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TEmAbsent.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TEmAbsent.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TEmBrkMin.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TEmBrkMin.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TEmErIn.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TEmErIn.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TEmErOut.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TEmErOut.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TEmLateIn.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TEmLateIn.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TEmLeave.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TEmLeave.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TEmLesHr.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TEmLesHr.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TEmManPunch.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TEmManPunch.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TEmOnDuty.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TEmOnDuty.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TEmOtHr.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TEmOtHr.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TEmOverAll.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TEmOverAll.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TEmPerm.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TEmPerm.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TEmPresent.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TEmPresent.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TEmTotHr.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TEmTotHr.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TMnBrkMin.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TMnBrkMin.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TMnErIn.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TMnErIn.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TMnErOut.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TMnErOut.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TMnLateIn.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TMnLateIn.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TMnLessHr.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TMnLessHr.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TMnOtHr.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TMnOtHr.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TMnOverAll.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TMnOverAll.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TMnPerm.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TMnPerm.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TMnTotHr.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TMnTotHr.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TRtSfDetl.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TRtSfDetl.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zAttn_TTmOutMis.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zAttn_TTmOutMis.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zMas_Bank.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zMas_Bank.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zMas_Branch.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zMas_Branch.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zMas_Catg.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zMas_Catg.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zMas_Dept.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zMas_Dept.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zMas_EmpBirth.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zMas_EmpBirth.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zMas_EmpCard.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zMas_EmpCard.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zMas_EmpCatg.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zMas_EmpCatg.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zMas_EmpDept.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zMas_EmpDept.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zMas_EmpName.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zMas_EmpName.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zMas_EmpPhoto.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zMas_EmpPhoto.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zMas_EmpRele.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zMas_EmpRele.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zMas_EmpRoll.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zMas_EmpRoll.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zMas_Holy.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zMas_Holy.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zMas_Shift.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zMas_Shift.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_AdvHand_Voucher.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_AdvHand_Voucher.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_CurrentSalaryList.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_CurrentSalaryList.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_HandIssDate.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_HandIssDate.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_HandIssDateAbs.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_HandIssDateAbs.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_HandIssEmp.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_HandIssEmp.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_HandIssEmpAbs.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_HandIssEmpAbs.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_HandIssPend.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_HandIssPend.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_HandIssPendAbs.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_HandIssPendAbs.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PaySlip.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PaySlip.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PayStat.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PayStat.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PayStatDept.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PayStatDept.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PayStatLabel.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PayStatLabel.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PayStatOT.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PayStatOT.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PayStat_FinalSalary.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PayStat_FinalSalary.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PayStat_Reg.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PayStat_Reg.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PerBankSalAcNo.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PerBankSalAcNo.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PerCashSal.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PerCashSal.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PerDedu.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PerDedu.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PerEarn.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PerEarn.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PerEsi.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PerEsi.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PerPf.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PerPf.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PerPf_Form10.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PerPf_Form10.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PerPf_Form3A.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PerPf_Form3A.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PerPf_Form5.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PerPf_Form5.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="zPay_PerPf_Form6A.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>zPay_PerPf_Form6A.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="ExcelDataExtractor.resx">
+      <DependentUpon>ExcelDataExtractor.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMasBank.resx">
+      <DependentUpon>frmMasBank.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMasBranch.resx">
+      <DependentUpon>frmMasBranch.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMasCategory.resx">
+      <DependentUpon>frmMasCategory.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMasDedu.resx">
+      <DependentUpon>frmMasDedu.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMasDepartment.resx">
+      <DependentUpon>frmMasDepartment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMasEarn.resx">
+      <DependentUpon>frmMasEarn.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMasEmp.resx">
+      <DependentUpon>frmMasEmp.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMasLeaveAlowed.resx">
+      <DependentUpon>frmMasLeaveAlowed.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMasLeaveHead.resx">
+      <DependentUpon>frmMasLeaveHead.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMasNFH.resx">
+      <DependentUpon>frmMasNFH.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMasParam.resx">
+      <DependentUpon>frmMasParam.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMasSalary.resx">
+      <DependentUpon>frmMasSalary.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMasShift.resx">
+      <DependentUpon>frmMasShift.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSplashScreen.resx">
+      <DependentUpon>frmSplashScreen.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTrnAdvHandLoan.resx">
+      <DependentUpon>frmTrnAdvHandLoan.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTrnAdvPreClose.resx">
+      <DependentUpon>frmTrnAdvPreClose.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTrnAdvReq.resx">
+      <DependentUpon>frmTrnAdvReq.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTrnAdvReqCancel.resx">
+      <DependentUpon>frmTrnAdvReqCancel.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmtrnAdvSanc.resx">
+      <DependentUpon>frmtrnAdvSanc.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTrnBonus.resx">
+      <DependentUpon>frmTrnBonus.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTrnLeaveApp.resx">
+      <DependentUpon>frmTrnLeaveApp.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTrnManAttnManual.resx">
+      <DependentUpon>frmTrnManAttnManual.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTrnManAttnRegular.resx">
+      <DependentUpon>frmTrnManAttnRegular.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTrnOnDuty.resx">
+      <DependentUpon>frmTrnOnDuty.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTrnPayCalcFortnight.resx">
+      <DependentUpon>frmTrnPayCalcFortnight.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTrnPayCalcMon.resx">
+      <DependentUpon>frmTrnPayCalcMon.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTrnPayCalcWeek.resx">
+      <DependentUpon>frmTrnPayCalcWeek.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTrnShiftPlanning.resx">
+      <DependentUpon>frmTrnShiftPlanning.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUtlDataFileUpload.resx">
+      <DependentUpon>frmUtlDataFileUpload.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUtlDevice.resx">
+      <DependentUpon>frmUtlDevice.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login.resx">
+      <DependentUpon>Login.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MDI.resx">
+      <DependentUpon>MDI.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportRange.resx">
+      <DependentUpon>ReportRange.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAdvanceReq.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAdvanceReq.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TAtLateComers.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TAtLateComers.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TAtMuster.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TAtMuster.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TAtOverAll.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TAtOverAll.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TAtPres.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TAtPres.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TAtPresCatg.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TAtPresCatg.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TAtPres_Sub.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TAtPres_Sub.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TAtPres_SubCatg.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TAtPres_SubCatg.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TDtAbsent.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TDtAbsent.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TDtBrkMin.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TDtBrkMin.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TDtDlyReg.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TDtDlyReg.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TDtErIn.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TDtErIn.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TDtErOut.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TDtErOut.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TDtLeave.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TDtLeave.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TDtLessHr.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TDtLessHr.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TDtManPunch.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TDtManPunch.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TDtOnDuty.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TDtOnDuty.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TDtOtHr.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TDtOtHr.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TDtPerm.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TDtPerm.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TDtTotHr.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TDtTotHr.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TEmAbsent.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TEmAbsent.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TEmBrkMin.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TEmBrkMin.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TEmErIn.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TEmErIn.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TEmErOut.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TEmErOut.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TEmLateIn.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TEmLateIn.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TEmLeave.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TEmLeave.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TEmLesHr.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TEmLesHr.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TEmManPunch.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TEmManPunch.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TEmOnDuty.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TEmOnDuty.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TEmOtHr.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TEmOtHr.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TEmOverAll.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TEmOverAll.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TEmPerm.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TEmPerm.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TEmPresent.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TEmPresent.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TEmTotHr.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TEmTotHr.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TMnBrkMin.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TMnBrkMin.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TMnErIn.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TMnErIn.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TMnErOut.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TMnErOut.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TMnLateIn.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TMnLateIn.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TMnLessHr.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TMnLessHr.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TMnOtHr.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TMnOtHr.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TMnOverAll.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TMnOverAll.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TMnPerm.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TMnPerm.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TMnTotHr.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TMnTotHr.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TRtSfDetl.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TRtSfDetl.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zAttn_TTmOutMis.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zAttn_TTmOutMis.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zMas_Bank.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zMas_Bank.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zMas_Branch.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zMas_Branch.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zMas_Catg.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zMas_Catg.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zMas_Dept.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zMas_Dept.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zMas_EmpBirth.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zMas_EmpBirth.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zMas_EmpCard.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zMas_EmpCard.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zMas_EmpCatg.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zMas_EmpCatg.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zMas_EmpDept.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zMas_EmpDept.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zMas_EmpName.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zMas_EmpName.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zMas_EmpPhoto.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zMas_EmpPhoto.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zMas_EmpRele.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zMas_EmpRele.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zMas_EmpRoll.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zMas_EmpRoll.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zMas_Holy.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zMas_Holy.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zMas_Shift.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zMas_Shift.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_AdvHand_Voucher.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_AdvHand_Voucher.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_CurrentSalaryList.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_CurrentSalaryList.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_HandIssDate.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_HandIssDate.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_HandIssDateAbs.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_HandIssDateAbs.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_HandIssEmp.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_HandIssEmp.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_HandIssEmpAbs.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_HandIssEmpAbs.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_HandIssPend.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_HandIssPend.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_HandIssPendAbs.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_HandIssPendAbs.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PaySlip.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PaySlip.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PayStat.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PayStat.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PayStatDept.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PayStatDept.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PayStatLabel.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PayStatLabel.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PayStatOT.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PayStatOT.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PayStat_FinalSalary.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PayStat_FinalSalary.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PayStat_Reg.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PayStat_Reg.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PerBankSalAcNo.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PerBankSalAcNo.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PerCashSal.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PerCashSal.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PerDedu.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PerDedu.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PerEarn.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PerEarn.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PerEsi.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PerEsi.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PerPf.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PerPf.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PerPf_Form10.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PerPf_Form10.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PerPf_Form3A.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PerPf_Form3A.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PerPf_Form5.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PerPf_Form5.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zPay_PerPf_Form6A.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>zPay_PerPf_Form6A.vb</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="BbAttenDataSet.xsc">
+      <DependentUpon>BbAttenDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="BbAttenDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>BbAttenDataSet.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="BbAttenDataSet.xss">
+      <DependentUpon>BbAttenDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="bb_sw.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="zkemkeeper">
+      <Guid>{FE9DED34-E159-408E-8490-B720A5E632C7}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

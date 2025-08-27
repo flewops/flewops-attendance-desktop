@@ -1,0 +1,92 @@
+﻿<?xml version="1.0"?>
+<doc>
+<assembly>
+<name>
+BbAttnPay
+</name>
+</assembly>
+<members>
+<member name="P:BbAttnPay.My.Resources.Resources.ResourceManager">
+	<summary>
+  Returns the cached ResourceManager instance used by this class.
+</summary>
+</member><member name="P:BbAttnPay.My.Resources.Resources.Culture">
+	<summary>
+  Overrides the current thread's CurrentUICulture property for all
+  resource lookups using this strongly typed resource class.
+</summary>
+</member><member name="T:BbAttnPay.My.Resources.Resources">
+	<summary>
+  A strongly-typed resource class, for looking up localized strings, etc.
+</summary>
+</member><member name="T:BbAttnPay.BbAttenDataSet.sp_TAt_EmpPrsDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAttnPay.BbAttenDataSet.sp_TAt_EmpPrs_SubDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:BbAttnPay.BbAttenDataSet.sp_TAt_EmpPrsRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAttnPay.BbAttenDataSet.sp_TAt_EmpPrs_SubRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:BbAttnPay.BbAttenDataSet.sp_TAt_EmpPrsRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAttnPay.BbAttenDataSet.sp_TAt_EmpPrs_SubRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:BbAttnPay.BbAttenDataSet">
+	<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member><member name="T:BbAttnPay.BbAttenDataSetTableAdapters.sp_TAt_EmpPrsTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:BbAttnPay.BbAttenDataSetTableAdapters.sp_TAt_EmpPrs_SubTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="M:BbAttnPay.BbAttenDataSetTableAdapters.TableAdapterManager.UpdateUpdatedRows(BbAttnPay.BbAttenDataSet,System.Collections.Generic.List{System.Data.DataRow},System.Collections.Generic.List{System.Data.DataRow})">
+	<summary>
+Update rows in top-down order.
+</summary>
+</member><member name="M:BbAttnPay.BbAttenDataSetTableAdapters.TableAdapterManager.UpdateInsertedRows(BbAttnPay.BbAttenDataSet,System.Collections.Generic.List{System.Data.DataRow})">
+	<summary>
+Insert rows in top-down order.
+</summary>
+</member><member name="M:BbAttnPay.BbAttenDataSetTableAdapters.TableAdapterManager.UpdateDeletedRows(BbAttnPay.BbAttenDataSet,System.Collections.Generic.List{System.Data.DataRow})">
+	<summary>
+Delete rows in bottom-up order.
+</summary>
+</member><member name="M:BbAttnPay.BbAttenDataSetTableAdapters.TableAdapterManager.GetRealUpdatedRows(System.Data.DataRow[],System.Collections.Generic.List{System.Data.DataRow})">
+	<summary>
+Remove inserted rows that become updated rows after calling TableAdapter.Update(inserted rows) first
+</summary>
+</member><member name="M:BbAttnPay.BbAttenDataSetTableAdapters.TableAdapterManager.UpdateAll(BbAttnPay.BbAttenDataSet)">
+	<summary>
+Update all changes to the dataset.
+</summary>
+</member><member name="T:BbAttnPay.BbAttenDataSetTableAdapters.TableAdapterManager.UpdateOrderOption">
+	<summary>
+Update Order Option
+</summary>
+</member><member name="T:BbAttnPay.BbAttenDataSetTableAdapters.TableAdapterManager.SelfReferenceComparer">
+	<summary>
+Used to sort self-referenced table's rows
+</summary>
+</member><member name="T:BbAttnPay.BbAttenDataSetTableAdapters.TableAdapterManager">
+	<summary>
+TableAdapterManager is used to coordinate TableAdapters in the dataset to enable Hierarchical Update scenarios
+</summary>
+</member>
+</members>
+</doc>

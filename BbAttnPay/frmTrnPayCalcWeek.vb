@@ -1,0 +1,1247 @@
+Class frmTrnPayCalcWeek
+    Dim SenderObject As Object
+    Dim E_Event As System.EventArgs
+    Dim TbSalaryDetl As DataTable
+    Dim TbEarnDedu As DataTable
+    Dim TbEmplDetl As DataTable
+    Dim TbGroupDetl As DataTable
+    Dim TbWeekdayDetl As DataTable
+    Dim DRow As DataRow
+    Dim Row1 As DataRow
+    Dim VRow As DataRow
+    Dim EnDuRow As DataRow
+    Dim SeekRow() As DataRow
+    Dim Sb As Integer
+    Dim TotRate As Double
+    Dim FltText, FindText As String
+    Dim EffFrom As Date
+    Dim VdaFlg As Boolean
+    Dim MinRow, MaxRow As Integer
+    Dim CurYear As String
+    Dim YrMonName As String
+    Dim CurMon As String
+    Dim MinDt As Date
+    Dim MaxDt As Date
+    Dim EarnColMax, DeduColMax As Integer
+    Dim EmplPfCeil As Double
+    Dim EmplEsiCeil As Double
+    Dim OtPerDay As Single
+    Dim RouType As String
+    Dim EarnSno, DeduSno As Integer
+    Dim VarBase, VarCalc As String
+    Dim BegDt As Date
+    Dim AdvFrLs As Double
+    Dim AdvPost As Double
+    Dim BalPost As Double
+    Dim LoopCnt As Integer
+    Dim ShiftTotalMin As Double
+    Dim QryFilter As String
+    Dim WeekGroup As String
+    Dim WeekFrom, WeekTo As Date
+
+
+    Private Sub frmTrnPayCalc_Deactivate(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Deactivate
+        Call Mdi_ToolBar_Ctrl(False, False, False, False, False, False, False, False, False, False, False, False)
+        Mode = ""
+        MDI.ToolStripLabel1.Text = ""
+        MDI.ToolStripLabel3.Text = ""
+        MDI.MenuStrip.Visible = True
+    End Sub
+
+    Public Sub pprNew()
+        Call Frm_Clear(Me)
+        Call Mdi_ToolBar_Ctrl(False, False, False, False, False, False, True, False, False, False, False, False)
+        MDI.ToolStripLabel3.Text = "NEW"
+        txtEmpName.Text = ""
+        txtBranch.Text = "ALL"
+        txtDept.Text = "ALL"
+        txtBranch.ReadOnly = True
+        txtDept.ReadOnly = True
+        lblEmpName.Visible = False
+        txtEmpName.Visible = False
+        txtBranch.Visible = False
+        txtDept.Visible = False
+        lblBran.Visible = False
+        lblDept.Visible = False
+        grdWkDays.Visible = False
+        WeekGroup = ""
+        TbEmplDetl.DefaultView.RowFilter = Nothing
+        TbSalaryDetl.DefaultView.RowFilter = Nothing
+        TbGroupDetl.DefaultView.RowFilter = Nothing
+        TbWeekdayDetl.DefaultView.RowFilter = Nothing
+        txtWeekDay.ReadOnly = True
+        PanelEmployee.Visible = False
+        Dim gDsNew As New DataSet
+        DataSet_Filling(gDsNew, "exec BbPayroll..Sp_WeekGroup_New")
+        TbGroupDetl.Clear()
+        For Each DtRw As DataRow In gDsNew.Tables(0).Rows
+            Row1 = TbGroupDetl.NewRow()
+            Row1.Item("GrpNm") = DtRw("cWeekName")
+            Row1.Item("GrpCd") = DtRw("cWeekStart")
+            TbGroupDetl.Rows.Add(Row1)
+        Next
+        grdWkGroup.Refresh()
+        grdWkGroup.Visible = True
+        txtWeekGroup.ReadOnly = False
+        txtWeekGroup.Focus()
+    End Sub
+
+    Public Sub pprModify()
+        Call Frm_Clear(Me)
+        Call Mdi_ToolBar_Ctrl(False, False, False, False, False, False, True, False, False, False, False, False)
+        MDI.ToolStripLabel3.Text = "MODIFICATION"
+        txtEmpName.Text = ""
+        txtBranch.Text = "ALL"
+        txtDept.Text = "ALL"
+        txtBranch.ReadOnly = True
+        txtDept.ReadOnly = True
+        lblEmpName.Visible = False
+        txtEmpName.Visible = False
+        txtBranch.Visible = False
+        txtDept.Visible = False
+        lblBran.Visible = False
+        lblDept.Visible = False
+        grdWkDays.Visible = False
+        WeekGroup = ""
+        TbEmplDetl.DefaultView.RowFilter = Nothing
+        TbSalaryDetl.DefaultView.RowFilter = Nothing
+        TbGroupDetl.DefaultView.RowFilter = Nothing
+        TbWeekdayDetl.DefaultView.RowFilter = Nothing
+        txtWeekDay.ReadOnly = True
+        PanelEmployee.Visible = False
+        Dim gDsNew As New DataSet
+        DataSet_Filling(gDsNew, "exec BbPayroll..Sp_WeekGroup_New")
+        TbGroupDetl.Clear()
+        For Each DtRw As DataRow In gDsNew.Tables(0).Rows
+            Row1 = TbGroupDetl.NewRow()
+            Row1.Item("GrpNm") = DtRw("cWeekName")
+            Row1.Item("GrpCd") = DtRw("cWeekStart")
+            TbGroupDetl.Rows.Add(Row1)
+        Next
+        grdWkGroup.Refresh()
+        grdWkGroup.Visible = True
+        txtWeekGroup.ReadOnly = False
+        txtWeekGroup.Focus()
+    End Sub
+
+    Public Sub pprDelete()
+        Call Frm_Clear(Me)
+        Call Mdi_ToolBar_Ctrl(False, False, False, False, False, False, True, False, False, False, False, False)
+        MDI.ToolStripLabel3.Text = "DELETION"
+        txtEmpName.Text = ""
+        txtBranch.Text = "ALL"
+        txtDept.Text = "ALL"
+        txtBranch.ReadOnly = True
+        txtDept.ReadOnly = True
+        lblEmpName.Visible = False
+        txtEmpName.Visible = False
+        txtBranch.Visible = False
+        txtDept.Visible = False
+        lblBran.Visible = False
+        lblDept.Visible = False
+        grdWkDays.Visible = False
+        WeekGroup = ""
+        TbEmplDetl.DefaultView.RowFilter = Nothing
+        TbSalaryDetl.DefaultView.RowFilter = Nothing
+        TbGroupDetl.DefaultView.RowFilter = Nothing
+        TbWeekdayDetl.DefaultView.RowFilter = Nothing
+        txtWeekDay.ReadOnly = True
+        PanelEmployee.Visible = False
+        Dim gDsNew As New DataSet
+        DataSet_Filling(gDsNew, "exec BbPayroll..Sp_WeekGroup_New")
+        TbGroupDetl.Clear()
+        For Each DtRw As DataRow In gDsNew.Tables(0).Rows
+            Row1 = TbGroupDetl.NewRow()
+            Row1.Item("GrpNm") = DtRw("cWeekName")
+            Row1.Item("GrpCd") = DtRw("cWeekStart")
+            TbGroupDetl.Rows.Add(Row1)
+        Next
+        grdWkGroup.Refresh()
+        grdWkGroup.Visible = True
+        txtWeekGroup.ReadOnly = False
+        txtWeekGroup.Focus()
+    End Sub
+
+    Public Sub pprSave()
+        txtEmpName.Text = ""
+        If PanelEmployee.Visible Then MessageBox.Show("Should be Select Employees...") : Exit Sub
+        If Mode = "ADD" Or Mode = "MOD" Then
+            Me.Cursor = System.Windows.Forms.Cursors.WaitCursor
+            For Each DRow As DataRow In TbSalaryDetl.Rows
+                If Val(DRow("NetAmt")) < 0 Then
+                    MessageBox.Show(DRow("SlEmpName") & "'s Net pay is Negative... Check It...")
+                    Exit Sub
+                End If
+            Next
+            Me.Cursor = System.Windows.Forms.Cursors.Arrow
+        End If
+
+        If Mode = "ADD" Then
+            Call Insert_PayData()
+            Call MsgFlash("Record(s) Sussessfully Inserted", Me)
+        ElseIf Mode = "MOD" Then
+            Call Delete_PayData()
+            Call Insert_PayData()
+            Call MsgFlash("Record(s) Sussessfully Modified", Me)
+        ElseIf Mode = "DEL" Then
+            If MsgBox("Do you want to delete?", vbYesNo) = vbYes Then
+                If MsgBox("It is not possible to retrieve the deleted data in future." & vbNewLine & "Are you sure do you want to continue?", vbYesNo) = vbYes Then
+                    Call Delete_PayData()
+                    Call MsgFlash("Record(s) Sussessfully Deleted", Me)
+                Else
+                    MsgBox("Deletion Aborted ...")
+                End If
+            Else
+                MsgBox("Deletion Aborted ...")
+            End If
+        End If
+    End Sub
+
+    Private Sub Insert_PayData()
+        Me.Cursor = System.Windows.Forms.Cursors.WaitCursor
+        For Each DRow As DataRow In TbSalaryDetl.Rows
+            gsSql = "insert into PrPayWkHead(cEmpCode, cWeekStart, lWkStart, lWkEnd, nSalCal, nSalHour, nPerDaySal, nGrsPay, nTotDedu, " _
+                    & "nRof, nNetPay, nOtHour, nOtEarn, nAttInsenPer, nAttInsenEarn, nFoodAlw) values('" & DRow("SlEmpCd") & "','" & WeekGroup.Trim & "','" _
+                    & Format(WeekFrom, "yyyy/MM/dd") & "','" & Format(WeekTo, "yyyy/MM/dd") & "'," & Val(DRow("SlSalDay")) & "," _
+                    & Val(DRow("SlSalHour")) & "," & Val(DRow("SlPerDayWg")) & "," & Val(DRow("GrossAmt")) & "," & Val(DRow("DeduAmt")) & "," _
+                    & Val(DRow("RoundOff")) & "," & Val(DRow("NetAmt")) & "," & Val(DRow("SlOtHour")) & "," & Val(DRow("SlOtEarn")) & "," _
+                    & Val(DRow("SlInsenPer")) & "," & Val(DRow("SlInsenEarn")) & "," & DRow("SlFoodAlw") & ") "
+            LineInsertAdapeter(gsSql)
+            gsSql = "update BbAtten..PrDlyAttn set cWeekPay = 'Y' where cEmpCode = '" & DRow("SlEmpCd") & "' and lAttDAte between '" _
+                    & Format(WeekFrom, "yyyy/MM/dd") & "' AND '" & Format(WeekTo, "yyyy/MM/dd") & "' AND cMonPay = '' AND cWeekPay = '' AND cFortPay = ''"
+            LineUpdateAdapeter(gsSql)
+            EarnSno = 0
+            DeduSno = 0
+            For Each EnDuRow As DataRow In TbEarnDedu.Rows
+                VarBase = EnDuRow("SalTabCol1")
+                VarCalc = EnDuRow("SalTabCol2")
+                If Strings.Left(EnDuRow("VarCd"), 1) = "D" Then
+                    DeduSno += 1
+                    gsSql = "insert into PrPayWkDedu(cEmpCode, cWeekStart, lWkStart, lWkEnd, nSno, cDeduCode, nDeduBase, nDeduPer, nDeduAmt) values('" _
+                            & DRow("SlEmpCd") & "','" & WeekGroup.Trim & "','" & Format(WeekFrom, "yyyy/MM/dd") & "','" & Format(WeekTo, "yyyy/MM/dd") _
+                            & "'," & DeduSno & ",'" & EnDuRow("VarCd") & "'," & DRow(VarBase) & ",0," & DRow(VarCalc) & ")"
+                    LineInsertAdapeter(gsSql)
+
+                    'If EnDuRow("VarType") = "DB" Or EnDuRow("VarType") = "DC" Then
+                    '    If Val(DRow(VarCalc)) > 0 Then
+                    '        Call Advance_Recv(DRow("SlEmpCd"), EnDuRow("VarCd"), DRow(VarCalc), DRow(VarBase))
+                    '    End If
+                    'End If
+                End If
+            Next
+        Next
+        Me.Cursor = System.Windows.Forms.Cursors.Arrow
+    End Sub
+
+    Private Sub Delete_PayData()
+        Me.Cursor = System.Windows.Forms.Cursors.WaitCursor
+        For Each DRow As DataRow In TbSalaryDetl.Rows
+            gsSql = "delete from PrPayWkDedu where cEmpCode = '" & DRow("SlEmpCd") & "' AND cWeekStart = '" & WeekGroup.Trim _
+                    & "' AND lWkStart = '" & Format(WeekFrom, "yyyy/MM/dd") & "' AND lWkEnd = '" & Format(WeekTo, "yyyy/MM/dd") & "' "
+            LineDeleteAdapeter(gsSql)
+            gsSql = "delete from PrPayWkHead where cEmpCode = '" & DRow("SlEmpCd") & "' AND cWeekStart = '" & WeekGroup.Trim _
+                    & "' AND lWkStart = '" & Format(WeekFrom, "yyyy/MM/dd") & "' AND lWkEnd = '" & Format(WeekTo, "yyyy/MM/dd") & "' "
+            LineDeleteAdapeter(gsSql)
+            gsSql = "update BbAtten..PrDlyAttn set cWeekPay = '' where cEmpCode = '" & DRow("SlEmpCd") & "' and lAttDAte between '" _
+                    & Format(WeekFrom, "yyyy/MM/dd") & "' AND '" & Format(WeekTo, "yyyy/MM/dd") & "' "
+            LineUpdateAdapeter(gsSql)
+        Next
+        Me.Cursor = System.Windows.Forms.Cursors.Arrow
+    End Sub
+
+    Public Sub pprReset()
+        Call Frm_Clear(Me)
+        Call Mdi_ToolBar_Ctrl(True, True, True, False, False, False, True, False, False, False, False, False)
+        MDI.ToolStripLabel3.Text = ""
+        PanelEmployee.Visible = False
+        TbEmplDetl.Clear()
+        grdEmployee.Refresh()
+        TbSalaryDetl.Clear()
+        grdSalary.Refresh()
+        grdSalary.ContextMenuStrip = Nothing
+        TbEmplDetl.DefaultView.RowFilter = Nothing
+        TbSalaryDetl.DefaultView.RowFilter = Nothing
+        TbGroupDetl.DefaultView.RowFilter = Nothing
+        TbWeekdayDetl.DefaultView.RowFilter = Nothing
+        txtBranch.Text = "ALL"
+        txtDept.Text = "ALL"
+        txtBranch.ReadOnly = True
+        txtDept.ReadOnly = True
+        lblEmpName.Visible = False
+        txtEmpName.Visible = False
+        txtBranch.Visible = False
+        txtDept.Visible = False
+        lblBran.Visible = False
+        lblDept.Visible = False
+        grdWkDays.Visible = False
+        grdWkGroup.Visible = False
+        Me.Cursor = System.Windows.Forms.Cursors.Arrow
+        WeekGroup = ""
+    End Sub
+
+    Public Sub pprFind()
+        Call Frm_Clear(Me)
+        Call Mdi_ToolBar_Ctrl(False, False, False, False, False, False, True, False, False, False, False, False)
+        MDI.ToolStripLabel3.Text = "FIND"
+        txtBranch.Text = "ALL"
+        txtDept.Text = "ALL"
+        txtBranch.ReadOnly = True
+        txtDept.ReadOnly = True
+        lblEmpName.Visible = False
+        txtEmpName.Visible = False
+        txtBranch.Visible = False
+        txtDept.Visible = False
+        lblBran.Visible = False
+        lblDept.Visible = False
+        grdWkDays.Visible = False
+        txtEmpName.Text = ""
+        TbEmplDetl.DefaultView.RowFilter = Nothing
+        TbSalaryDetl.DefaultView.RowFilter = Nothing
+        TbGroupDetl.DefaultView.RowFilter = Nothing
+        TbWeekdayDetl.DefaultView.RowFilter = Nothing
+        txtWeekDay.ReadOnly = True
+        PanelEmployee.Visible = False
+        txtWeekGroup.Focus()
+    End Sub
+
+    Public Sub pprNavi(ByVal pos As String)
+        'Select Case pos
+        '    Case "FIRST"
+        '        If rsNavi.RecordCount > 0 Then
+        '            rsNavi.MoveFirst()
+        '            Call Retrieve_Detail()
+        '        End If
+        '    Case "PREVIOUS"
+        '        If rsNavi.RecordCount > 0 Then
+        '            rsNavi.MovePrevious()
+        '            If Not rsNavi.BOF Then
+        '                Call Retrieve_Detail()
+        '            Else
+        '                rsNavi.MoveNext()
+        '                Call Retrieve_Detail()
+        '                MsgBox("First Record Reached..", vbInformation)
+        '            End If
+        '        End If
+        '    Case "NEXT"
+        '        If rsNavi.RecordCount > 0 Then
+        '            rsNavi.MoveNext()
+        '            If Not rsNavi.EOF Then
+        '                Call Retrieve_Detail()
+        '            Else
+        '                rsNavi.MovePrevious()
+        '                Call Retrieve_Detail()
+        '                MsgBox("Last Record Reached..", vbInformation)
+        '            End If
+        '        End If
+        '    Case "LAST"
+        '        If rsNavi.RecordCount > 0 Then
+        '            rsNavi.MoveLast()
+        '            Call Retrieve_Detail()
+        '        End If
+        'End Select
+    End Sub
+
+    Public Sub GridStruct()
+        'WEEK GROUP
+        TbGroupDetl = New DataTable("WeekGroup")
+        TbGroupDetl.Columns.Add(New DataColumn("GrpNm", GetType(String)))
+        TbGroupDetl.Columns.Add(New DataColumn("GrpCd", GetType(String)))
+        grdWkGroup.DataSource = TbGroupDetl
+        grdWkGroup.Refresh()
+        Call Grid_Coloum(grdWkGroup, True, True, 16, 16, "GrpNm", "Week Group", 200, "", 1)
+        Call Grid_Coloum(grdWkGroup, True, False, 16, 16, "GrpCd", "Group Code", 0, "", 1)
+        grdWkGroup.Refresh()
+
+        'WEEK GROUP
+        TbWeekdayDetl = New DataTable("WeekDay")
+        TbWeekdayDetl.Columns.Add(New DataColumn("WeekDetl", GetType(String)))
+        TbWeekdayDetl.Columns.Add(New DataColumn("WeekFrom", GetType(String)))
+        TbWeekdayDetl.Columns.Add(New DataColumn("WeekTo", GetType(String)))
+        grdWkDays.DataSource = TbWeekdayDetl
+        grdWkDays.Refresh()
+        Call Grid_Coloum(grdWkDays, True, True, 16, 16, "WeekDetl", "Week (From - To)", 200, "", 1)
+        Call Grid_Coloum(grdWkDays, True, False, 16, 16, "WeekFrom", "From", 0, "", 1)
+        Call Grid_Coloum(grdWkDays, True, False, 16, 16, "WeekTo", "To", 0, "", 1)
+        grdWkDays.Refresh()
+
+
+        TbEarnDedu = New DataTable("EarnDeduTemp")
+        TbEarnDedu.Columns.Add(New DataColumn("ClNo", GetType(Single)))
+        TbEarnDedu.Columns.Add(New DataColumn("VarCd", GetType(String)))
+        TbEarnDedu.Columns.Add(New DataColumn("SalTabCol1", GetType(String)))
+        TbEarnDedu.Columns.Add(New DataColumn("SalTabCol2", GetType(String)))
+        TbEarnDedu.Columns.Add(New DataColumn("VarType", GetType(String)))
+        TbEarnDedu.Columns.Add(New DataColumn("PfFlag", GetType(Boolean)))
+        TbEarnDedu.Columns.Add(New DataColumn("EsiFlag", GetType(Boolean)))
+        TbEarnDedu.Columns.Add(New DataColumn("OtFlag", GetType(Boolean)))
+        TbEarnDedu.Clear()
+
+        'EMPLOYEE NAME FIND
+        TbEmplDetl = New DataTable()
+        TbEmplDetl.Columns.Add(New DataColumn("FSel", GetType(Boolean)))
+        TbEmplDetl.Columns.Add(New DataColumn("FEnrl", GetType(Single)))
+        TbEmplDetl.Columns.Add(New DataColumn("FEmpName", GetType(String)))
+        TbEmplDetl.Columns.Add(New DataColumn("FBrn", GetType(String)))
+        TbEmplDetl.Columns.Add(New DataColumn("FCatg", GetType(String)))
+        TbEmplDetl.Columns.Add(New DataColumn("FDept", GetType(String)))
+        TbEmplDetl.Columns.Add(New DataColumn("FDesg", GetType(String)))
+        TbEmplDetl.Columns.Add(New DataColumn("FCadre", GetType(String)))
+        TbEmplDetl.Columns.Add(New DataColumn("FWork", GetType(String)))
+        TbEmplDetl.Columns.Add(New DataColumn("FEmpCd", GetType(String)))
+        TbEmplDetl.Columns.Add(New DataColumn("FWkOff", GetType(String)))
+        TbEmplDetl.Columns.Add(New DataColumn("FIncDoc", GetType(String)))
+        TbEmplDetl.Columns.Add(New DataColumn("FAttFrom", GetType(String)))
+        TbEmplDetl.Columns.Add(New DataColumn("FSalCalc", GetType(String)))
+        grdEmployee.DataSource = TbEmplDetl
+        grdEmployee.Refresh()
+
+        Call Grid_Coloum(grdEmployee, False, True, 16, 16, "FSel", "Select", 50, "", 1)
+        Call Grid_Coloum(grdEmployee, True, True, 16, 16, "FCatg", "Category", 200, "", 1)
+        Call Grid_Coloum(grdEmployee, True, True, 16, 16, "FEnrl", "Enroll No", 60, "", 1)
+        Call Grid_Coloum(grdEmployee, True, True, 16, 16, "FEmpName", "Employee Name", 160, "", 1)
+        Call Grid_Coloum(grdEmployee, True, True, 16, 16, "FDept", "Department", 120, "", 1)
+        Call Grid_Coloum(grdEmployee, True, True, 16, 16, "FDesg", "Designation", 120, "", 1)
+        Call Grid_Coloum(grdEmployee, True, True, 16, 16, "FCadre", "Cadre", 70, "", 1)
+        Call Grid_Coloum(grdEmployee, True, True, 16, 16, "FWork", "Working Status", 60, "", 1)
+        Call Grid_Coloum(grdEmployee, True, True, 16, 16, "FBrn", "Branch", 120, "", 1)
+        Call Grid_Coloum(grdEmployee, True, False, 16, 16, "FEmpCd", "cEmpCode", 0, "", 1)
+        Call Grid_Coloum(grdEmployee, True, False, 16, 16, "FWkOff", "", 0, "", 1)
+        Call Grid_Coloum(grdEmployee, True, False, 16, 16, "FIncDoc", "", 0, "", 1)
+        Call Grid_Coloum(grdEmployee, True, True, 16, 16, "FAttFrom", "Attendance From", 120, "", 1)
+        Call Grid_Coloum(grdEmployee, True, True, 16, 16, "FSalCalc", "Salary Calc Type", 120, "", 1)
+        grdEmployee.Columns("FEmpName").Frozen = True
+
+        'SALARY TABLE
+        TbSalaryDetl = New DataTable()
+        TbSalaryDetl.Columns.Add(New DataColumn("SlEmpCd", GetType(String)))
+        TbSalaryDetl.Columns.Add(New DataColumn("SlCatgCd", GetType(String)))
+        TbSalaryDetl.Columns.Add(New DataColumn("SlEnroll", GetType(Single)))
+        TbSalaryDetl.Columns.Add(New DataColumn("SlEmpName", GetType(String)))
+        TbSalaryDetl.Columns.Add(New DataColumn("SlBranName", GetType(String)))
+        TbSalaryDetl.Columns.Add(New DataColumn("SlDeptName", GetType(String)))
+        TbSalaryDetl.Columns.Add(New DataColumn("SlCatgName", GetType(String)))
+        TbSalaryDetl.Columns.Add(New DataColumn("SlSalDay", GetType(Single)))
+        TbSalaryDetl.Columns.Add(New DataColumn("SlSalHour", GetType(Single)))
+        TbSalaryDetl.Columns.Add(New DataColumn("SlPerDayWg", GetType(Single)))
+        TbSalaryDetl.Columns.Add(New DataColumn("ErBase01", GetType(Single)))
+        TbSalaryDetl.Columns.Add(New DataColumn("Earn01", GetType(Single)))
+        TbSalaryDetl.Columns.Add(New DataColumn("SlOtHour", GetType(Single)))
+        TbSalaryDetl.Columns.Add(New DataColumn("SlOtEarn", GetType(Single)))
+        TbSalaryDetl.Columns.Add(New DataColumn("SlInsenPer", GetType(Single)))
+        TbSalaryDetl.Columns.Add(New DataColumn("SlInsenEarn", GetType(Single)))
+        TbSalaryDetl.Columns.Add(New DataColumn("SlFoodAlw", GetType(Single)))
+        'DEDUCTION COLUMN ADDING
+        For SbCnt = 1 To 20
+            TbSalaryDetl.Columns.Add(New DataColumn(("DeCalc" & Strings.Right("0" & SbCnt, 2)), GetType(Single)))
+            TbSalaryDetl.Columns.Add(New DataColumn(("Dedu" & Strings.Right("0" & SbCnt, 2)), GetType(Single)))
+        Next
+        'END CALCULATION
+        TbSalaryDetl.Columns.Add(New DataColumn("GrossAmt", GetType(Single)))
+        TbSalaryDetl.Columns.Add(New DataColumn("DeduAmt", GetType(Single)))
+        TbSalaryDetl.Columns.Add(New DataColumn("RoundOff", GetType(Single)))
+        TbSalaryDetl.Columns.Add(New DataColumn("NetAmt", GetType(Single)))
+        grdSalary.DataSource = TbSalaryDetl
+        grdSalary.Refresh()
+
+        Call Grid_Coloum(grdSalary, True, False, 32, 16, "SlEmpCd", "", 0, "", 1)
+        Call Grid_Coloum(grdSalary, True, False, 32, 16, "SlCatgCd", "", 0, "", 1)
+        Call Grid_Coloum(grdSalary, True, True, 32, 64, "SlEnroll", "Enroll No", 60, "", 1)
+        Call Grid_Coloum(grdSalary, True, True, 32, 16, "SlEmpName", "Employee Name", 160, "", 1)
+        Call Grid_Coloum(grdSalary, True, True, 32, 16, "SlBranName", "Branch", 80, "", 1)
+        Call Grid_Coloum(grdSalary, True, True, 32, 16, "SlDeptName", "Department", 80, "", 1)
+        Call Grid_Coloum(grdSalary, True, True, 32, 16, "SlCatgName", "Category", 100, "", 1)
+        Call Grid_Coloum(grdSalary, True, True, 32, 64, "SlSalDay", "Salary Days", 50, "#0.00", 1)
+        Call Grid_Coloum(grdSalary, True, True, 32, 64, "SlSalHour", "Salary Hours", 50, "#0.00", 1)
+        Call Grid_Coloum(grdSalary, True, True, 32, 64, "SlPerDayWg", "Per Day Salary", 60, "#0.00", 1)
+        Call Grid_Coloum(grdSalary, True, False, 32, 64, "ErBase01", "", 0, "#0.00", 1)
+        Call Grid_Coloum(grdSalary, True, True, 32, 64, "Earn01", "Salary", 70, "#0.00", 1)
+        Call Grid_Coloum(grdSalary, False, True, 32, 64, "SlOtHour", "O.T. Hours", 50, "#0.00", 1)
+        Call Grid_Coloum(grdSalary, True, True, 32, 64, "SlOtEarn", "O.T. Earn", 70, "#0.00", 1)
+        Call Grid_Coloum(grdSalary, True, True, 32, 64, "SlInsenPer", "Attn. Insentive Per Day", 70, "#0.00", 1)
+        Call Grid_Coloum(grdSalary, False, True, 32, 64, "SlInsenEarn", "Attn. Insentive Earn", 70, "#0.00", 1)
+        Call Grid_Coloum(grdSalary, False, True, 32, 64, "SlFoodAlw", "Food Allowance", 70, "#0.00", 1)
+        Call Grid_Coloum(grdSalary, True, True, 32, 64, "GrossAmt", "Gross Salary", 80, "#0.00", 1)
+        Call Grid_Coloum(grdSalary, True, True, 32, 64, "DeduAmt", "Deduction", 80, "#0.00", 1)
+        Call Grid_Coloum(grdSalary, True, True, 32, 64, "RoundOff", "Round Off", 50, "#0.00", 1)
+        Call Grid_Coloum(grdSalary, True, True, 32, 64, "NetAmt", "Net Salary", 80, "#0.00", 1)
+        For SbCnt = 1 To 20
+            Call Grid_Coloum(grdSalary, True, False, 32, 64, ("DeCalc" & Strings.Right("0" & SbCnt, 2)), "", 0, "#0.00", 1)
+            Call Grid_Coloum(grdSalary, True, False, 32, 64, ("Dedu" & Strings.Right("0" & SbCnt, 2)), "", 0, "#0.00", 1)
+        Next
+
+        'DEDUCTION COLUMN ADDING
+        gsSql = "select * from BbPAGen..PrVarMas where cVarType = 'D' and cVarCode > 'D003' order by cDeduType, cVarCode "
+        Dim gDataSetDedu As New DataSet
+        Call DataSet_Filling(gDataSetDedu, gsSql)
+        DeduColMax = gDataSetDedu.Tables(0).Rows.Count
+        For Each DtRw As DataRow In gDataSetDedu.Tables(0).Rows
+            Call Grid_Coloum(grdSalary, True, False, 32, 64, ("DeCalc" & Strings.Right(DtRw("cVarCode"), 2)), (DtRw("cVarName") & Chr(13) & " Base"), 70, "#0.00", 1)
+            grdSalary.Columns("DeCalc" & Strings.Right(DtRw("cVarCode"), 2)).HeaderCell.Tag = DtRw("cVarType") & DtRw("cEarnType")
+            Call Grid_Coloum(grdSalary, (IIf(DtRw("cDeduType") <> "A", False, True)), True, 32, 64, ("Dedu" & Strings.Right(DtRw("cVarCode"), 2)), (DtRw("cVarName") & Chr(13) & " Deduct"), 70, "#0.00", 1)
+            grdSalary.Columns("Dedu" & Strings.Right(DtRw("cVarCode"), 2)).HeaderCell.Tag = DtRw("cVarCode")
+            DRow = TbEarnDedu.NewRow
+            DRow("ClNo") = Strings.Right(DtRw("cVarCode"), 2)
+            DRow("VarCd") = DtRw("cVarCode")
+            DRow("VarType") = DtRw("cVarType") & DtRw("cDeduType")
+            DRow("SalTabCol1") = "DeCalc" & Strings.Right(DtRw("cVarCode"), 2)
+            DRow("SalTabCol2") = "Dedu" & Strings.Right(DtRw("cVarCode"), 2)
+            DRow("PfFlag") = False
+            DRow("EsiFlag") = False
+            DRow("OtFlag") = False
+            TbEarnDedu.Rows.Add(DRow)
+        Next
+        grdSalary.Refresh()
+
+        'BRANCH TABLE
+        ContBran.Items.Clear()
+        ContBran.Items.Add("ALL")
+        ContBran.Items(0).Tag = "ALL"
+        gsSql = "select * from BbPAGen..PrBranMas where cBranCode <> 'A0' order by cBranName "
+        Sb = 1
+        Dim gDsBran As New DataSet
+        DataSet_Filling(gDsBran, gsSql)
+        For Each DtRw As DataRow In gDsBran.Tables(0).Rows
+            ContBran.Items.Add(DtRw("cBranName"))
+            ContBran.Items(Sb).Tag = DtRw("cBranCode")
+            Sb += 1
+        Next
+
+        'DEPARTMENT
+        ContDept.Items.Clear()
+        ContDept.Items.Add("ALL")
+        ContDept.Items(0).Tag = "ALL"
+        gsSql = "select * from BbPAGen..PrDeptMas where cDeptCode <> 'A0' order by cDeptName "
+        Sb = 1
+        Dim gDsDept As New DataSet
+        DataSet_Filling(gDsDept, gsSql)
+        For Each DtRw As DataRow In gDsDept.Tables(0).Rows
+            ContDept.Items.Add(DtRw("cDeptName"))
+            ContDept.Items(Sb).Tag = DtRw("cDeptCode")
+            Sb += 1
+        Next
+
+    End Sub
+
+    Private Sub frmTrnPayCalc_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+        Me.MdiParent = MDI
+        Me.Dock = DockStyle.Fill
+        MDI.MenuStrip.Visible = False
+        MDI.ToolStripLabel1.Text = "PAY CALCULATION - WEEKLY"
+        MDI.ToolStripLabel3.Text = ""
+        Call GridStruct()
+        Call pprReset()
+
+        gsSql = "select * from BbPAGen..PrParam "
+        Dim gDsPara As New DataSet
+        DataSet_Filling(gDsPara, gsSql)
+        If gDsPara.Tables(0).Rows.Count > 0 Then
+            If gDsPara.Tables(0).Rows(0).Item("cDaDiffVar") = "E003" Then
+                VdaFlg = True
+            Else
+                VdaFlg = False
+            End If
+            RouType = gDsPara.Tables(0).Rows(0).Item("cRofType")
+        End If
+    End Sub
+
+    Private Sub grdSalary_CellBeginEdit(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellCancelEventArgs) Handles grdSalary.CellBeginEdit
+        If Mode = "ADD" Or Mode = "MOD" Then
+            MDI.TsbSave.Enabled = False
+        End If
+    End Sub
+
+    Private Sub grdSal_CellEndEdit(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles grdSalary.CellEndEdit
+        If Mode = "ADD" Or Mode = "MOD" Then
+            If IsDBNull(grdSalary.CurrentCell.Value) Then grdSalary.CurrentCell.Value = 0
+            If grdSalary.Columns(grdSalary.CurrentCell.ColumnIndex).Name = "SlOtHour" Or grdSalary.Columns(grdSalary.CurrentCell.ColumnIndex).Name = "SlFoodAlw" Then
+                grdSalary.CurrentRow.Cells("SlOtEarn").Value = Val(grdSalary.CurrentRow.Cells("SlOtHour").Value) * (Val(grdSalary.CurrentRow.Cells("SlPerDayWg").Value) / 8)
+                grdSalary.CurrentRow.Cells("GrossAmt").Value = Val(grdSalary.CurrentRow.Cells("ErBase01").Value) + Val(grdSalary.CurrentRow.Cells("SlOtEarn").Value) + Val(grdSalary.CurrentRow.Cells("SlInsenEarn").Value) + Val(grdSalary.CurrentRow.Cells("SlFoodAlw").Value)
+            End If
+            ' grdSalary.CurrentRow.Cells("GrossAmt").Value = 0 ""
+            grdSalary.CurrentRow.Cells("DeduAmt").Value = 0
+            grdSalary.CurrentRow.Cells("NetAmt").Value = 0
+            grdSalary.CurrentRow.Cells("RoundOff").Value = 0
+            'grdSalary.CurrentRow.Cells("GrossAmt").Value += grdSalary.CurrentRow.Cells("Earn" & Strings.Right("0" & SbCnt, 2)).Value
+            For SbCnt = 1 To 20
+                grdSalary.CurrentRow.Cells("DeduAmt").Value += grdSalary.CurrentRow.Cells("Dedu" & Strings.Right("0" & SbCnt, 2)).Value
+            Next
+            'grdSalary.CurrentRow.Cells("GrossAmt").Value += grdSalary.CurrentRow.Cells("SlOtEarn").Value
+            grdSalary.CurrentRow.Cells("NetAmt").Value = Math.Round(grdSalary.CurrentRow.Cells("GrossAmt").Value - grdSalary.CurrentRow.Cells("DeduAmt").Value, 0)
+            If RouType = "T" Then
+                grdSalary.CurrentRow.Cells("NetAmt").Value = Math.Round(grdSalary.CurrentRow.Cells("NetAmt").Value / 10, 0)
+                grdSalary.CurrentRow.Cells("NetAmt").Value = grdSalary.CurrentRow.Cells("NetAmt").Value * 10
+            ElseIf RouType = "F" Then
+                grdSalary.CurrentRow.Cells("NetAmt").Value = Math.Floor(grdSalary.CurrentRow.Cells("NetAmt").Value / 10)
+                grdSalary.CurrentRow.Cells("NetAmt").Value = grdSalary.CurrentRow.Cells("NetAmt").Value * 10
+                grdSalary.CurrentRow.Cells("RoundOff").Value = (grdSalary.CurrentRow.Cells("GrossAmt").Value - grdSalary.CurrentRow.Cells("DeduAmt").Value) - grdSalary.CurrentRow.Cells("NetAmt").Value
+                If grdSalary.CurrentRow.Cells("RoundOff").Value >= 2.5 And grdSalary.CurrentRow.Cells("RoundOff").Value < 7.5 Then
+                    grdSalary.CurrentRow.Cells("NetAmt").Value = grdSalary.CurrentRow.Cells("NetAmt").Value + 5
+                ElseIf grdSalary.CurrentRow.Cells("RoundOff").Value >= 7.5 Then
+                    grdSalary.CurrentRow.Cells("NetAmt").Value = grdSalary.CurrentRow.Cells("NetAmt").Value + 10
+                End If
+            End If
+            grdSalary.CurrentRow.Cells("RoundOff").Value = grdSalary.CurrentRow.Cells("NetAmt").Value - (grdSalary.CurrentRow.Cells("GrossAmt").Value - grdSalary.CurrentRow.Cells("DeduAmt").Value)
+        End If
+
+    End Sub
+
+    Private Sub EmpFill()
+        txtWeekDay.ReadOnly = False
+        Me.Cursor = System.Windows.Forms.Cursors.WaitCursor
+
+        TbEmplDetl.Clear()
+        If Mode = "ADD" Then
+            gsSql = "exec BbPayroll..sp_WeekEmp_New '" & WeekGroup & "','" & Format(WeekFrom, "yyyy/MM/dd") & "', '" & Format(WeekTo, "yyyy/MM/dd") & "'"
+        ElseIf Mode = "MOD" Or Mode = "DEL" Or Mode = "FIND" Then
+            gsSql = "exec BbPayroll..sp_WeekEmp_Mod '" & WeekGroup & "','" & Format(WeekFrom, "yyyy/MM/dd") & "', '" & Format(WeekTo, "yyyy/MM/dd") & "'"
+        Else
+            Exit Sub
+        End If
+        Dim gDsNewMod As New DataSet
+        DataSet_Filling(gDsNewMod, gsSql)
+        If gDsNewMod.Tables(0).Rows.Count > 0 Then
+            PanelEmployee.Visible = True
+            For Each DtRw As DataRow In gDsNewMod.Tables(0).Rows
+                Row1 = TbEmplDetl.NewRow()
+                Row1.Item("FSel") = False
+                Row1.Item("FEmpCd") = DtRw("cEmpCode")
+                Row1.Item("FEnrl") = Val(DtRw("cTickNo"))
+                Row1.Item("FEmpName") = DtRw("cEmpName")
+                Row1.Item("FDept") = DtRw("cDeptName")
+                Row1.Item("FDesg") = DtRw("cDesgName")
+                Row1.Item("FCatg") = DtRw("cCatgName")  '
+                Row1.Item("FCadre") = IIf(DtRw("cCadre").ToString.Trim = "S", "STAFF", "WORKER")
+                Row1.Item("FWork") = IIf(DtRw("bWorking") = True, "YES", "NO")
+                Row1.Item("FBrn") = DtRw("cBranName")
+                Row1.Item("FWkOff") = DtRw("nWeekOff")
+                'Row1.Item("FIncDoc") = DtRw("nIncDoc")
+                If DtRw("cAttnFrom") = "F" Then
+                    Row1.Item("FAttFrom") = "REGULAR"
+                ElseIf DtRw("cAttnFrom") = "H" Then
+                    Row1.Item("FAttFrom") = "HOUR"
+                Else
+                    Row1.Item("FAttFrom") = "MANUAL"
+                End If
+                If DtRw("cMonDly").ToString.Trim = "M" Then
+                    Row1.Item("FSalCalc") = "MONTHLY"
+                Else
+                    If DtRw("cAttnFrom") <> "H" Then
+                        Row1.Item("FSalCalc") = "DAILY"
+                    Else
+                        Row1.Item("FSalCalc") = "HOUR"
+                    End If
+                End If
+                TbEmplDetl.Rows.Add(Row1)
+            Next
+        Else
+            MessageBox.Show("Record Not Found...", "Pay Calculate", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            Call pprReset()
+        End If
+        lblEmpName.Visible = True
+        txtEmpName.Visible = True
+        txtBranch.Visible = True
+        txtDept.Visible = True
+        lblBran.Visible = True
+        lblDept.Visible = True
+
+        Me.Cursor = System.Windows.Forms.Cursors.Arrow
+    End Sub
+
+    Public Sub New()
+
+        ' This call is required by the Windows Form Designer.
+        InitializeComponent()
+
+        ' Add any initialization after the InitializeComponent() call.
+
+    End Sub
+
+    Private Sub SalaryToolStripMenuItem_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles SalaryToolStripMenuItem.Click
+        Dim TestFlg As Boolean
+        If Mode = "ADD" Or Mode = "MOD" Or Mode = "DEL" Or Mode = "FIND" Then
+            TbEmplDetl.GetChanges()
+            grdEmployee.Refresh()
+            TestFlg = False
+            For Each drow As DataRow In TbEmplDetl.Rows
+                If drow("FSel") Then
+                    TestFlg = True
+                    Exit For
+                End If
+            Next
+
+            If TestFlg Then
+                lblEmpName.Visible = False
+                txtEmpName.Visible = False
+                txtBranch.Visible = False
+                txtDept.Visible = False
+                lblBran.Visible = False
+                lblDept.Visible = False
+                MDI.TsbSave.Enabled = False
+                PanelEmployee.Visible = False
+                txtEmpName.Text = ""
+                If Mode = "ADD" Then
+                    Call NewMode_Fill()
+                Else
+                    Call Retrieve_Detail()
+                End If
+                MDI.TsbSave.Enabled = True
+            Else
+                MessageBox.Show("Should be Select Minimum One Employee...")
+            End If
+        End If
+    End Sub
+
+    Private Sub SelectToolStripMenuItem_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles SelectToolStripMenuItem.Click
+        If Mode = "ADD" Or Mode = "MOD" Or Mode = "DEL" Or Mode = "FIND" Then
+            If grdEmployee.SelectedCells(0).RowIndex < grdEmployee.SelectedCells(grdEmployee.SelectedCells.Count - 1).RowIndex Then
+                MinRow = grdEmployee.SelectedCells(0).RowIndex
+                MaxRow = grdEmployee.SelectedCells(grdEmployee.SelectedCells.Count - 1).RowIndex
+            Else
+                MaxRow = grdEmployee.SelectedCells(0).RowIndex
+                MinRow = grdEmployee.SelectedCells(grdEmployee.SelectedCells.Count - 1).RowIndex
+            End If
+            For SbCnt = MinRow To MaxRow
+                grdEmployee.Rows(SbCnt).Cells("FSel").Value = True
+                grdEmployee.Rows(SbCnt).Selected = False
+            Next
+            grdEmployee.Rows(MinRow).Cells("FEnrl").Selected = True
+            grdEmployee.Refresh()
+            grdEmployee.Focus()
+        End If
+    End Sub
+
+
+
+    Private Sub DeselectToolStripMenuItem_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles DeselectToolStripMenuItem.Click
+        If Mode = "ADD" Or Mode = "MOD" Or Mode = "DEL" Or Mode = "FIND" Then
+            If grdEmployee.SelectedCells(0).RowIndex < grdEmployee.SelectedCells(grdEmployee.SelectedCells.Count - 1).RowIndex Then
+                MinRow = grdEmployee.SelectedCells(0).RowIndex
+                MaxRow = grdEmployee.SelectedCells(grdEmployee.SelectedCells.Count - 1).RowIndex
+            Else
+                MaxRow = grdEmployee.SelectedCells(0).RowIndex
+                MinRow = grdEmployee.SelectedCells(grdEmployee.SelectedCells.Count - 1).RowIndex
+            End If
+            For SbCnt = MinRow To MaxRow
+                grdEmployee.Rows(SbCnt).Cells("FSel").Value = False
+                grdEmployee.Rows(SbCnt).Selected = False
+            Next
+            grdEmployee.Rows(MinRow).Cells("FEnrl").Selected = True
+            grdEmployee.Refresh()
+            grdEmployee.Focus()
+        End If
+    End Sub
+
+    Private Sub Advance_Recv(ByVal EmpCdCd As String, ByVal VarCdCd As String, ByVal RecAmtAmt As Double, ByVal ActulAmt As Double)
+        '    AdvFrLs = 0
+        '    AdvPost = 0
+        '    BalPost = 0
+        '    LoopCnt = 0
+        '    BegDt = CDate(Trim(CurYear) & "/" & Trim(CurMon) & "/28")
+        '    gsSql = "select * from PrAdvMas where cEmpCode = '" & EmpCdCd & "' and cActive = 'Y' and cVarCode = '" & VarCdCd _
+        '            & "' and lRePayDt <= '" & Format(BegDt, "yyyy/MM/dd") & "' "
+        '    If Rs2.State = 1 Then Rs2.Close()
+        '    Rs2.Open(gsSql, gConnection, ADODB.CursorTypeEnum.adOpenDynamic, ADODB.LockTypeEnum.adLockReadOnly)
+        '    If Rs2.RecordCount = 1 Then
+        '        gsSql = "insert into PrAdvRecv(cDivCode, cYear, cMonth, cEmpCode, nABISno, cAdvLoan, " _
+        '                & "cVarCode, nRecvAmt) values('" & DivCode & "','" & Trim(CurYear) & "','" _
+        '                & Trim(CurMon) & "','" & Trim(EmpCdCd) & "'," & Val(Rs2("nABISno").Value) _
+        '                & ",'" & Trim(Rs2("cAdvLoan").Value) & "','" & Trim(VarCdCd) _
+        '                & "'," & RecAmtAmt & ")"
+        '        gConnection.Execute(gsSql)
+        '    ElseIf Rs2.RecordCount > 1 Then
+        '        'THE ADVANCE RECOVER AMOUNT AND ACTUAL ADVANCE EMI IS EQUAL
+        '        If ActulAmt = RecAmtAmt Then
+        '            Rs2.MoveFirst()
+        '            While Not Rs2.EOF
+        '                AdvFrLs = 0
+        '                'ADVANCE FIRST INTALMENT
+        '                If Rs2("cAdvLoan").Value = "B" Then
+        '                    If Rs2("cFlFlag").Value = "F" And Rs2("nPaidInst").Value = 0 Then
+        '                        AdvFrLs = Val(Rs2("nFlInst").Value)
+        '                    Else
+        '                        If Rs2("nInsAmt").Value <= (Rs2("nAdvAmt").Value - (Rs2("nRecAmt").Value + Rs2("nPreAmt").Value + Rs2("nPreAmt").Value)) Then
+        '                            AdvFrLs = Rs2("nInsAmt").Value
+        '                        Else
+        '                            AdvFrLs = (Rs2("nAdvAmt").Value - (Rs2("nRecAmt").Value + Rs2("nPreAmt").Value + Rs2("nPreAmt").Value))
+        '                        End If
+        '                    End If
+        '                Else
+        '                    AdvFrLs = Rs2("nInsAmt").Value
+        '                End If
+        '                gsSql = "insert into PrAdvRecv(cDivCode, cYear, cMonth, cEmpCode, nABISno, cAdvLoan, " _
+        '                        & "cVarCode, nRecvAmt) values('" & DivCode & "','" & Trim(CurYear) & "','" _
+        '                        & Trim(CurMon) & "','" & Trim(EmpCdCd) & "'," & Val(Rs2("nABISno").Value) _
+        '                        & ",'" & Trim(Rs2("cAdvLoan").Value) & "','" & Trim(VarCdCd) _
+        '                        & "'," & Val(AdvFrLs) & ")"
+        '                gConnection.Execute(gsSql)
+        '                Rs2.MoveNext()
+        '            End While
+        '            'ADVANCE RECOVER AMOUNT LESS THAN ACTUAL ADVANCE EMI
+        '        ElseIf RecAmtAmt < ActulAmt Then
+        '            AdvPost = RecAmtAmt
+        '            Rs2.MoveFirst()
+        '            While Not Rs2.EOF And AdvPost > 0
+        '                AdvFrLs = 0
+        '                'ADVANCE FIRST INTALMENT
+        '                If Rs2("cAdvLoan").Value = "B" Then
+        '                    If Rs2("cFlFlag").Value = "F" And Rs2("nPaidInst").Value = 0 Then
+        '                        AdvFrLs = Val(Rs2("nFlInst").Value)
+        '                    Else
+        '                        If Rs2("nInsAmt").Value <= (Rs2("nAdvAmt").Value - (Rs2("nRecAmt").Value + Rs2("nPreAmt").Value + Rs2("nPreAmt").Value)) Then
+        '                            AdvFrLs = Rs2("nInsAmt").Value
+        '                        Else
+        '                            AdvFrLs = (Rs2("nAdvAmt").Value - (Rs2("nRecAmt").Value + Rs2("nPreAmt").Value + Rs2("nPreAmt").Value))
+        '                        End If
+        '                    End If
+        '                Else
+        '                    AdvFrLs = Val(Rs2("nInsAmt").Value)
+        '                End If
+        '                If AdvFrLs > AdvPost Then AdvFrLs = AdvPost
+        '                gsSql = "insert into PrAdvRecv(cDivCode, cYear, cMonth, cEmpCode, nABISno, cAdvLoan, " _
+        '                        & "cVarCode, nRecvAmt) values('" & DivCode & "','" & Trim(CurYear) & "','" _
+        '                        & Trim(CurMon) & "','" & Trim(EmpCdCd) & "'," & Val(Rs2("nABISno").Value) _
+        '                        & ",'" & Trim(Rs2("cAdvLoan").Value) & "','" & Trim(VarCdCd) _
+        '                        & "'," & AdvFrLs & ")"
+        '                gConnection.Execute(gsSql)
+        '                AdvPost = AdvPost - AdvFrLs
+        '                Rs2.MoveNext()
+        '            End While
+        '            'ADVANCE RECOVER AMOUNT GRATER THAN ACTUAL ADVANCE EMI
+        '        Else
+        '            BalPost = RecAmtAmt - ActulAmt
+        '            AdvPost = BalPost
+        '            LoopCnt = 1
+        '            Rs2.MoveFirst()
+        '            While Not Rs2.EOF
+        '                AdvFrLs = 0
+        '                'ADVANCE FIRST INTALMENT
+        '                If Rs2("cAdvLoan").Value = "B" Then
+        '                    If Rs2("cFlFlag").Value = "F" And Rs2("nPaidInst").Value = 0 Then
+        '                    Else
+        '                        If Rs2("nInsAmt").Value <= (Rs2("nAdvAmt").Value - (Rs2("nRecAmt").Value + Rs2("nPreAmt").Value + Rs2("nPreAmt").Value)) Then
+        '                            AdvFrLs = Rs2("nInsAmt").Value
+        '                        Else
+        '                            AdvFrLs = (Rs2("nAdvAmt").Value - (Rs2("nRecAmt").Value + Rs2("nPreAmt").Value + Rs2("nPreAmt").Value))
+        '                        End If
+        '                    End If
+        '                Else
+        '                    AdvFrLs = Val(Rs2("nInsAmt").Value)
+        '                End If
+        '                If AdvPost > 0 Then
+        '                    If LoopCnt = Rs2.RecordCount Then
+        '                        BalPost = AdvPost
+        '                    Else
+        '                        BalPost = Rs2("nAdvAmt").Value - (Rs2("nRecAmt").Value + Rs2("nPreAmt").Value + Rs2("nCanAmt").Value + Val(AdvFrLs))
+        '                        If AdvPost < BalPost Then
+        '                            BalPost = AdvPost
+        '                            AdvPost = 0
+        '                        Else
+        '                            AdvPost = AdvPost - BalPost
+        '                        End If
+        '                    End If
+        '                Else
+        '                    BalPost = 0
+        '                End If
+        '                gsSql = "insert into PrAdvRecv(cDivCode, cYear, cMonth, cEmpCode, nABISno, cAdvLoan, " _
+        '                        & "cVarCode, nRecvAmt) values('" & DivCode & "','" & Trim(CurYear) & "','" _
+        '                        & Trim(CurMon) & "','" & Trim(EmpCdCd) & "'," & Val(Rs2("nABISno").Value) _
+        '                        & ",'" & Trim(Rs2("cAdvLoan").Value) & "','" & Trim(VarCdCd) _
+        '                        & "'," & Val(AdvFrLs) + Val(BalPost) & ")"
+        '                gConnection.Execute(gsSql)
+        '                LoopCnt = LoopCnt + 1
+        '                Rs2.MoveNext()
+        '            End While
+        '        End If
+        '    End If
+    End Sub
+
+    Private Sub NewMode_Fill()
+        PanelEmployee.Visible = False
+        Me.Cursor = System.Windows.Forms.Cursors.WaitCursor
+        Me.Refresh()
+        gsSql = "Delete from BbAtten..PrRepoEmp"
+        LineDeleteAdapeter(gsSql)
+        For Each SdRow As DataRow In TbEmplDetl.Rows
+            If SdRow("FSel") Then
+                gsSql = "insert into BbAtten..PrRepoEmp(cEmpCode) values('" & SdRow("FEmpCd") & "')"
+                LineInsertAdapeter(gsSql)
+            End If
+        Next
+        gsSql = "exec BbPayroll..sp_Pay_Calc_Week_New '" & WeekGroup & "','" & Format(WeekFrom, "yyyy/MM/dd") & "', '" & Format(WeekTo, "yyyy/MM/dd") & "'"
+        Dim gDsSalNew As New DataSet
+        DataSet_Filling(gDsSalNew, gsSql)
+        For Each DtRw As DataRow In gDsSalNew.Tables(0).Rows
+            DRow = TbSalaryDetl.NewRow()
+            DRow("SlEmpCd") = DtRw("cEmpCode")
+            DRow("SlCatgCd") = DtRw("cCatg")
+            DRow("SlEnroll") = Val(DtRw("cTickNo"))
+            DRow("SlEmpName") = DtRw("cEmpName")
+            DRow("SlBranName") = DtRw("cBranName")
+            DRow("SlDeptName") = DtRw("cDeptName")
+            DRow("SlCatgName") = DtRw("cCatgName")
+            DRow("SlSalDay") = DtRw("nSalDay")
+            DRow("SlSalHour") = DtRw("nSalHour")
+            DRow("SlPerDayWg") = DtRw("nPerDaySal")
+            DRow("SlOtHour") = DtRw("nOtHour")
+            DRow("SlOtEarn") = DtRw("nOtHour") * (DtRw("nPerDaySal") / 8.0)
+            DRow("SlInsenPer") = DtRw("nAttInsenPer")
+            DRow("SlInsenEarn") = DtRw("nAttInsenEarn")
+            DRow("GrossAmt") = DtRw("nGross")
+            DRow("DeduAmt") = DtRw("nDeduct")
+            DRow("RoundOff") = DtRw("nRof")
+            DRow("NetAmt") = DtRw("nNet")
+            DRow("ErBase01") = DtRw("nErnBase01")
+            DRow("Earn01") = DtRw("nErnRate01")
+            DRow("SlFoodAlw") = 0
+
+            'DEDUCTION BASE
+            DRow("DeCalc01") = DtRw("nDedBase01")
+            DRow("DeCalc02") = DtRw("nDedBase02")
+            DRow("DeCalc03") = DtRw("nDedBase03")
+            DRow("DeCalc04") = DtRw("nDedBase04")
+            DRow("DeCalc05") = DtRw("nDedBase05")
+            DRow("DeCalc06") = DtRw("nDedBase06")
+            DRow("DeCalc07") = DtRw("nDedBase07")
+            DRow("DeCalc08") = DtRw("nDedBase08")
+            DRow("DeCalc09") = DtRw("nDedBase09")
+            DRow("DeCalc10") = DtRw("nDedBase10")
+            DRow("DeCalc11") = DtRw("nDedBase11")
+            DRow("DeCalc12") = DtRw("nDedBase12")
+            DRow("DeCalc13") = DtRw("nDedBase13")
+            DRow("DeCalc14") = DtRw("nDedBase14")
+            DRow("DeCalc15") = DtRw("nDedBase15")
+            DRow("DeCalc16") = DtRw("nDedBase16")
+            DRow("DeCalc17") = DtRw("nDedBase17")
+            DRow("DeCalc18") = DtRw("nDedBase18")
+            DRow("DeCalc19") = DtRw("nDedBase19")
+            DRow("DeCalc20") = DtRw("nDedBase20")
+            'DECUCTION RATE
+            DRow("Dedu01") = DtRw("nDedRate01")
+            DRow("Dedu02") = DtRw("nDedRate02")
+            DRow("Dedu03") = DtRw("nDedRate03")
+            DRow("Dedu04") = DtRw("nDedRate04")
+            DRow("Dedu05") = DtRw("nDedRate05")
+            DRow("Dedu06") = DtRw("nDedRate06")
+            DRow("Dedu07") = DtRw("nDedRate07")
+            DRow("Dedu08") = DtRw("nDedRate08")
+            DRow("Dedu09") = DtRw("nDedRate09")
+            DRow("Dedu10") = DtRw("nDedRate10")
+            DRow("Dedu11") = DtRw("nDedRate11")
+            DRow("Dedu12") = DtRw("nDedRate12")
+            DRow("Dedu13") = DtRw("nDedRate13")
+            DRow("Dedu14") = DtRw("nDedRate14")
+            DRow("Dedu15") = DtRw("nDedRate15")
+            DRow("Dedu16") = DtRw("nDedRate16")
+            DRow("Dedu17") = DtRw("nDedRate17")
+            DRow("Dedu18") = DtRw("nDedRate18")
+            DRow("Dedu19") = DtRw("nDedRate19")
+            DRow("Dedu20") = DtRw("nDedRate20")
+            TbSalaryDetl.Rows.Add(DRow)
+        Next
+        Me.Cursor = System.Windows.Forms.Cursors.Arrow
+        grdSalary.Columns("SlEmpName").Frozen = True
+
+    End Sub
+
+    Public Sub Retrieve_Detail()
+        PanelEmployee.Visible = False
+        Me.Cursor = System.Windows.Forms.Cursors.WaitCursor
+        Me.Refresh()
+        gsSql = "Delete from BbAtten..PrRepoEmp"
+        LineDeleteAdapeter(gsSql)
+        For Each SdRow As DataRow In TbEmplDetl.Rows
+            If SdRow("FSel") Then
+                gsSql = "insert into BbAtten..PrRepoEmp(cEmpCode) values('" & SdRow("FEmpCd") & "')"
+                LineInsertAdapeter(gsSql)
+            End If
+        Next
+        gsSql = "exec BbPayroll..sp_Pay_Calc_Week_Mod '" & WeekGroup & "','" & Format(WeekFrom, "yyyy/MM/dd") & "', '" & Format(WeekTo, "yyyy/MM/dd") & "'"
+        Dim gDsSalNew As New DataSet
+        DataSet_Filling(gDsSalNew, gsSql)
+        For Each DtRw As DataRow In gDsSalNew.Tables(0).Rows
+            DRow = TbSalaryDetl.NewRow()
+            DRow("SlEmpCd") = DtRw("cEmpCode")
+            DRow("SlCatgCd") = DtRw("cCatg")
+            DRow("SlEnroll") = Val(DtRw("cTickNo"))
+            DRow("SlEmpName") = DtRw("cEmpName")
+            DRow("SlBranName") = DtRw("cBranName")
+            DRow("SlDeptName") = DtRw("cDeptName")
+            DRow("SlCatgName") = DtRw("cCatgName")
+            DRow("SlSalDay") = DtRw("nSalDay")
+            DRow("SlSalHour") = DtRw("nSalHour")
+            DRow("SlPerDayWg") = DtRw("nPerDaySal")
+            DRow("SlOtHour") = DtRw("nOtHour")
+            DRow("SlOtEarn") = DtRw("nOtHour") * (DtRw("nPerDaySal") / 8.0)
+            DRow("SlInsenPer") = DtRw("nAttInsenPer")
+            DRow("SlInsenEarn") = DtRw("nAttInsenEarn")
+            DRow("GrossAmt") = DtRw("nGross")
+            DRow("DeduAmt") = DtRw("nDeduct")
+            DRow("RoundOff") = DtRw("nRof")
+            DRow("NetAmt") = DtRw("nNet")
+            DRow("ErBase01") = DtRw("nErnBase01")
+            DRow("Earn01") = DtRw("nErnRate01")
+            DRow("SlFoodAlw") = DtRw("nFoodAlw")
+
+            'DEDUCTION BASE
+            DRow("DeCalc01") = DtRw("nDedBase01")
+            DRow("DeCalc02") = DtRw("nDedBase02")
+            DRow("DeCalc03") = DtRw("nDedBase03")
+            DRow("DeCalc04") = DtRw("nDedBase04")
+            DRow("DeCalc05") = DtRw("nDedBase05")
+            DRow("DeCalc06") = DtRw("nDedBase06")
+            DRow("DeCalc07") = DtRw("nDedBase07")
+            DRow("DeCalc08") = DtRw("nDedBase08")
+            DRow("DeCalc09") = DtRw("nDedBase09")
+            DRow("DeCalc10") = DtRw("nDedBase10")
+            DRow("DeCalc11") = DtRw("nDedBase11")
+            DRow("DeCalc12") = DtRw("nDedBase12")
+            DRow("DeCalc13") = DtRw("nDedBase13")
+            DRow("DeCalc14") = DtRw("nDedBase14")
+            DRow("DeCalc15") = DtRw("nDedBase15")
+            DRow("DeCalc16") = DtRw("nDedBase16")
+            DRow("DeCalc17") = DtRw("nDedBase17")
+            DRow("DeCalc18") = DtRw("nDedBase18")
+            DRow("DeCalc19") = DtRw("nDedBase19")
+            DRow("DeCalc20") = DtRw("nDedBase20")
+            'DECUCTION RATE
+            DRow("Dedu01") = DtRw("nDedRate01")
+            DRow("Dedu02") = DtRw("nDedRate02")
+            DRow("Dedu03") = DtRw("nDedRate03")
+            DRow("Dedu04") = DtRw("nDedRate04")
+            DRow("Dedu05") = DtRw("nDedRate05")
+            DRow("Dedu06") = DtRw("nDedRate06")
+            DRow("Dedu07") = DtRw("nDedRate07")
+            DRow("Dedu08") = DtRw("nDedRate08")
+            DRow("Dedu09") = DtRw("nDedRate09")
+            DRow("Dedu10") = DtRw("nDedRate10")
+            DRow("Dedu11") = DtRw("nDedRate11")
+            DRow("Dedu12") = DtRw("nDedRate12")
+            DRow("Dedu13") = DtRw("nDedRate13")
+            DRow("Dedu14") = DtRw("nDedRate14")
+            DRow("Dedu15") = DtRw("nDedRate15")
+            DRow("Dedu16") = DtRw("nDedRate16")
+            DRow("Dedu17") = DtRw("nDedRate17")
+            DRow("Dedu18") = DtRw("nDedRate18")
+            DRow("Dedu19") = DtRw("nDedRate19")
+            DRow("Dedu20") = DtRw("nDedRate20")
+            TbSalaryDetl.Rows.Add(DRow)
+        Next
+        Me.Cursor = System.Windows.Forms.Cursors.Arrow
+        grdSalary.Columns("SlEmpName").Frozen = True
+    End Sub
+
+    Private Sub txtEmpl_TextChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles txtEmpName.TextChanged
+        If Mode = "ADD" Or Mode = "MOD" Or Mode = "DEL" Or Mode = "FIND" Then
+            If PanelEmployee.Visible = True Then
+                Call PlanRow_Filter()
+                'TbEmplDetl.DefaultView.RowFilter = "FEmpName like '%" & txtEmpl.Text.Trim & "%'"
+            Else
+                'TbSalaryDetl.DefaultView.RowFilter = "SlEmpName like '%" & txtEmpName.Text.Trim & "%'"
+            End If
+
+        End If
+    End Sub
+
+    Private Sub PlanRow_Filter()
+        Try
+            QryFilter = ""
+            If txtEmpName.Text.Trim <> "" Then
+                QryFilter = "FEmpName like '%" & txtEmpName.Text.Trim & "%'"
+            End If
+            'BRANCH FILTER
+            If txtBranch.Text.Trim <> "ALL" Then
+                If QryFilter.Trim = "" Then
+                    QryFilter = "FBrn = '" & txtBranch.Text.Trim & "'"
+                Else
+                    QryFilter = QryFilter & " AND FBrn = '" & txtBranch.Text.Trim & "'"
+                End If
+            End If
+            'DEPARTMENT FILTER
+            If txtDept.Text.Trim <> "ALL" Then
+                If QryFilter.Trim = "" Then
+                    QryFilter = "FDept = '" & txtDept.Text.Trim & "'"
+                Else
+                    QryFilter = QryFilter & " AND FDept = '" & txtDept.Text.Trim & "'"
+                End If
+            End If
+
+            If QryFilter.Trim = "" Then
+                TbEmplDetl.DefaultView.RowFilter = Nothing
+            Else
+                TbEmplDetl.DefaultView.RowFilter = QryFilter
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+
+    Private Sub ContBran_ItemClicked(ByVal sender As Object, ByVal e As System.Windows.Forms.ToolStripItemClickedEventArgs) Handles ContBran.ItemClicked
+        If Mode = "ADD" Or Mode = "MOD" Then
+            txtBranch.Text = e.ClickedItem.Text.Trim
+            Call PlanRow_Filter()
+        End If
+    End Sub
+
+    Private Sub ContDept_ItemClicked(ByVal sender As Object, ByVal e As System.Windows.Forms.ToolStripItemClickedEventArgs) Handles ContDept.ItemClicked
+        If Mode = "ADD" Or Mode = "MOD" Then
+            txtDept.Text = e.ClickedItem.Text.Trim
+            Call PlanRow_Filter()
+        End If
+    End Sub
+
+    Private Sub txtWeekGroup_GotFocus(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtWeekGroup.GotFocus
+        If Mode = "ADD" Then
+            If txtWeekGroup.Text.Trim = "" Then
+                grdWkGroup.Visible = True
+                txtWeekGroup.ReadOnly = False
+            End If
+        End If
+    End Sub
+
+    Private Sub txtWeekGroup_KeyDown(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyEventArgs) Handles txtWeekGroup.KeyDown
+        If e.KeyCode = Keys.Down Then
+            grdWkGroup.Focus()
+        End If
+    End Sub
+
+    Private Sub txtWeekGroup_MouseDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles txtWeekGroup.MouseDoubleClick
+        If Mode = "ADD" Then
+            If grdSalary.RowCount = 0 Then
+                grdWkGroup.Visible = True
+                txtWeekGroup.ReadOnly = False
+            End If
+        End If
+    End Sub
+
+    Private Sub txtWeekGroup_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtWeekGroup.TextChanged
+        Try
+            If Mode <> "" And grdWkGroup.Visible Then
+                TbGroupDetl.DefaultView.RowFilter = "GrpNm like '%" & txtWeekGroup.Text.Trim & "%'"
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+
+    Private Sub grdWkGroup_CellMouseDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellMouseEventArgs) Handles grdWkGroup.CellMouseDoubleClick
+        If Mode = "ADD" Then
+            If grdWkGroup.CurrentRow.Index = -1 Then Exit Sub
+            WeekDay_New_Fill()
+        ElseIf Mode = "MOD" Or Mode = "DEL" Then
+            If grdWkGroup.CurrentRow.Index = -1 Then Exit Sub
+            WeekDay_Mod_Fill()
+        End If
+    End Sub
+
+    Private Sub WeekDay_New_Fill()
+        grdWkGroup.Visible = False
+        WeekGroup = grdWkGroup.CurrentRow.Cells("GrpCd").Value
+        txtWeekGroup.Text = grdWkGroup.CurrentRow.Cells("GrpNm").Value
+        txtWeekGroup.ReadOnly = True
+        Dim gDsDay As New DataSet
+        DataSet_Filling(gDsDay, "exec BbPayroll..Sp_WeekDays_New '" & WeekGroup & "'")
+        TbWeekdayDetl.Clear()
+        For Each DtRw As DataRow In gDsDay.Tables(0).Rows
+            Row1 = TbWeekdayDetl.NewRow()
+            Row1.Item("WeekDetl") = Format(DtRw("lStDate"), "yyyy/MM/dd") & " - " & Format(DtRw("lEdDate"), "yyyy/MM/dd")
+            Row1.Item("WeekFrom") = Format(DtRw("lStDate"), "yyyy/MM/dd")
+            Row1.Item("WeekTo") = Format(DtRw("lEdDate"), "yyyy/MM/dd")
+            TbWeekdayDetl.Rows.Add(Row1)
+        Next
+        txtWeekDay.Focus()
+    End Sub
+
+    Private Sub WeekDay_Mod_Fill()
+        grdWkGroup.Visible = False
+        WeekGroup = grdWkGroup.CurrentRow.Cells("GrpCd").Value
+        txtWeekGroup.Text = grdWkGroup.CurrentRow.Cells("GrpNm").Value
+        txtWeekGroup.ReadOnly = True
+        Dim gDsDay As New DataSet
+        DataSet_Filling(gDsDay, "exec BbPayroll..Sp_WeekDays_Mod '" & WeekGroup & "'")
+        TbWeekdayDetl.Clear()
+        For Each DtRw As DataRow In gDsDay.Tables(0).Rows
+            Row1 = TbWeekdayDetl.NewRow()
+            Row1.Item("WeekDetl") = Format(DtRw("lWkStart"), "yyyy/MM/dd") & " - " & Format(DtRw("lWkEnd"), "yyyy/MM/dd")
+            Row1.Item("WeekFrom") = Format(DtRw("lWkStart"), "yyyy/MM/dd")
+            Row1.Item("WeekTo") = Format(DtRw("lWkEnd"), "yyyy/MM/dd")
+            TbWeekdayDetl.Rows.Add(Row1)
+        Next
+        txtWeekDay.Focus()
+    End Sub
+
+    Private Sub txtWeekDay_GotFocus(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtWeekDay.GotFocus
+        If Mode = "ADD" Or Mode = "MOD" Or Mode = "DEL" Then
+            If txtWeekDay.Text.Trim = "" Then
+                grdWkDays.Visible = True
+                txtWeekDay.ReadOnly = False
+            End If
+        End If
+    End Sub
+
+    Private Sub txtWeekDay_KeyDown(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyEventArgs) Handles txtWeekDay.KeyDown
+        If e.KeyCode = Keys.Down Then
+            grdWkDays.Focus()
+        End If
+    End Sub
+
+    Private Sub txtWeekDay_MouseDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles txtWeekDay.MouseDoubleClick
+        If Mode = "ADD" Then
+            If grdSalary.RowCount = 0 Then
+                grdWkDays.Visible = True
+                txtWeekDay.ReadOnly = False
+            End If
+        End If
+    End Sub
+
+    Private Sub txtWeekDay_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtWeekDay.TextChanged
+        Try
+            If Mode <> "" And grdWkDays.Visible Then
+                TbWeekdayDetl.DefaultView.RowFilter = "WeekDetl like '%" & txtWeekDay.Text.Trim & "%'"
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+
+    Private Sub grdWkGroup_KeyDown(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyEventArgs) Handles grdWkGroup.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            If Mode = "ADD" Then
+                If grdWkGroup.CurrentRow.Index = -1 Then Exit Sub
+                WeekDay_New_Fill()
+            End If
+        End If
+    End Sub
+
+    Private Sub grdWkDays_CellMouseDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellMouseEventArgs) Handles grdWkDays.CellMouseDoubleClick
+        If Mode = "ADD" Or Mode = "MOD" Or Mode = "DEL" Then
+            If grdWkDays.CurrentRow.Index = -1 Then Exit Sub
+            grdWkDays.Visible = False
+            WeekFrom = grdWkDays.CurrentRow.Cells("WeekFrom").Value
+            WeekTo = grdWkDays.CurrentRow.Cells("WeekTo").Value
+            txtWeekDay.ReadOnly = True
+            txtWeekDay.Text = grdWkDays.CurrentRow.Cells("WeekDetl").Value
+            Call EmpFill()
+        End If
+
+    End Sub
+
+    Private Sub grdWkDays_KeyDown(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyEventArgs) Handles grdWkDays.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            If Mode = "ADD" Then
+                If grdWkDays.CurrentRow.Index = -1 Then Exit Sub
+                grdWkDays.Visible = False
+                WeekFrom = grdWkDays.CurrentRow.Cells("WeekFrom").Value
+                WeekTo = grdWkDays.CurrentRow.Cells("WeekTo").Value
+                txtWeekDay.ReadOnly = True
+                txtWeekDay.Text = grdWkDays.CurrentRow.Cells("WeekDetl").Value
+                Call EmpFill()
+            End If
+        End If
+    End Sub
+
+    Private Sub grdSalary_CellLeave(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles grdSalary.CellLeave
+        If Mode = "ADD" Or Mode = "MOD" Then
+            MDI.TsbSave.Enabled = True
+        End If
+    End Sub
+End Class
